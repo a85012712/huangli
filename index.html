@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>老黄历 — 每日宜忌查询</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --red: #c0392b;
+      --red-light: #e74c3c;
+      --gold: #d4a843;
+      --gold-dark: #b8922e;
+      --bg: #fdf6e3;
+      --bg-dark: #f5e6c8;
+      --text: #2c1810;
+      --text-2: #8b7355;
+      --paper: #fffdf5;
+      --border: #e6d5a8;
+    }
+
+    body {
+      font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* ===== Header ===== */
+    header {
+      text-align: center;
+      padding: 40px 0 20px;
+    }
+    .header-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 18px;
+      color: var(--text-2);
+      letter-spacing: 8px;
+    }
+    .header-deco {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .header-deco .line {
+      width: 80px;
+      height: 1px;
+      background: var(--border);
+    }
+    .header-deco .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--red);
+      border-radius: 50%;
+    }
+
+    /* ===== Date Display ===== */
+    .date-section {
+      text-align: center;
+      padding: 30px 0;
+    }
+    .solar-date {
+      font-size: 16px;
+      color: var(--text-2);
+      margin-bottom: 8px;
+    }
+    .lunar-date-big {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--red);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    .lunar-info {
+      font-size: 15px;
+      color: var(--text-2);
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .lunar-info span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* ===== Main Card ===== */
+    .main-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin: 20px 0;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    /* Yi Ji Section */
+    .yiji-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 280px;
+    }
+    .yiji-box {
+      padding: 32px;
+    }
+    .yiji-box.yi {
+      background: linear-gradient(135deg, #fffdf5, #fff8e8);
+      border-right: 1px solid var(--border);
+    }
+    .yiji-box.ji {
+      background: linear-gradient(135deg, #fdf6e3, #f8edd4);
+    }
+    .yiji-label {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 32px;
+      font-weight: 900;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .yiji-box.yi .yiji-label { color: var(--red); }
+    .yiji-box.ji .yiji-label { color: var(--text-2); }
+    .yiji-label .circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+    .yiji-box.yi .circle {
+      background: var(--red);
+      color: #fff;
+    }
+    .yiji-box.ji .circle {
+      background: var(--text-2);
+      color: #fff;
+    }
+    .yiji-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .yiji-tag {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: default;
+      transition: transform 0.2s;
+    }
+    .yiji-tag:hover { transform: scale(1.05); }
+    .yiji-box.yi .yiji-tag {
+      background: rgba(192,57,43,0.08);
+      color: var(--red);
+      border: 1px solid rgba(192,57,43,0.15);
+    }
+    .yiji-box.ji .yiji-tag {
+      background: rgba(139,115,85,0.08);
+      color: var(--text-2);
+      border: 1px solid rgba(139,115,85,0.15);
+    }
+
+    /* Info Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+    }
+    .info-cell {
+      padding: 20px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .info-cell:last-child { border-right: none; }
+    .info-cell-label {
+      font-size: 12px;
+      color: var(--text-2);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .info-cell-value {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .info-cell-value.red { color: var(--red); }
+    .info-cell-value.gold { color: var(--gold-dark); }
+
+    /* ===== Bottom Grid ===== */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 20px 0 40px;
+    }
+
+    /* Hour Fortune */
+    .hour-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .card-title {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title .icon { font-size: 22px; }
+    .hour-list { display: flex; flex-direction: column; gap: 8px; }
+    .hour-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .hour-item:hover { background: rgba(212,168,67,0.08); }
+    .hour-name {
+      font-family: 'Noto Serif SC', serif;
+      font-weight: 700;
+      width: 60px;
+      font-size: 14px;
+    }
+    .hour-time {
+      font-size: 13px;
+      color: var(--text-2);
+      width: 80px;
+    }
+    .hour-fortune {
+      font-size: 13px;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-weight: 500;
+    }
+    .hour-fortune.good { background: rgba(192,57,43,0.1); color: var(--red); }
+    .hour-fortune.bad { background: rgba(139,115,85,0.1); color: var(--text-2); }
+    .hour-fortune.neutral { background: rgba(212,168,67,0.1); color: var(--gold-dark); }
+
+    /* Direction & Zodiac */
+    .detail-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .detail-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .detail-row:last-child { border: none; }
+    .detail-label {
+      font-size: 14px;
+      color: var(--text-2);
+    }
+    .detail-value {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .detail-value.red { color: var(--red); }
+    .detail-value.gold { color: var(--gold-dark); }
+
+    /* ===== Chong Sha ===== */
+    .chong-section, .section-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    .chong-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .chong-item {
+      text-align: center;
+      padding: 16px;
+      border-radius: 10px;
+      background: rgba(192,57,43,0.03);
+      border: 1px solid rgba(192,57,43,0.08);
+    }
+    .chong-item .label {
+      font-size: 12px;
+      color: var(--text-2);
+      margin-bottom: 6px;
+    }
+    .chong-item .value {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--red);
+    }
+
+    /* ===== Date Picker ===== */
+    .date-picker {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    .date-picker input {
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      background: var(--paper);
+      color: var(--text);
+      outline: none;
+    }
+    .date-picker input:focus { border-color: var(--red); }
+    .date-picker button {
+      padding: 10px 24px;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .date-picker button:hover { background: var(--red-light); }
+    .date-picker .today-btn {
+      background: transparent;
+      color: var(--red);
+      border: 1px solid var(--red);
+    }
+    .date-picker .today-btn:hover { background: rgba(192,57,43,0.05); }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      font-size: 13px;
+      color: var(--text-2);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ===== Zodiac Grid ===== */
+    .zodiac-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .zodiac-card {
+      padding: 16px;
+      border-radius: 10px;
+      text-align: center;
+      background: rgba(192,57,43,0.03);
+      border: 1px solid rgba(192,57,43,0.08);
+      transition: all 0.2s;
+      cursor: default;
+    }
+    .zodiac-card:hover {
+      background: rgba(192,57,43,0.06);
+      transform: translateY(-2px);
+    }
+    .zodiac-card.today {
+      background: rgba(192,57,43,0.08);
+      border-color: var(--red);
+    }
+    .zodiac-emoji { font-size: 28px; margin-bottom: 6px; }
+    .zodiac-name {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .zodiac-fortune {
+      font-size: 12px;
+      margin-top: 4px;
+    }
+    .zodiac-stars {
+      color: var(--gold);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    /* ===== Calendar Grid ===== */
+    .calendar-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .calendar-nav button {
+      padding: 8px 16px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .calendar-nav button:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+    .calendar-nav span {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 18px;
+      font-weight: 700;
+      min-width: 140px;
+      text-align: center;
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .cal-header {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-2);
+      padding: 8px 0;
+    }
+    .cal-day {
+      text-align: center;
+      padding: 10px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-height: 60px;
+    }
+    .cal-day:hover { background: rgba(192,57,43,0.05); }
+    .cal-day.today {
+      background: var(--red);
+      color: #fff;
+    }
+    .cal-day.today .cal-solar { color: #fff; }
+    .cal-day.today .cal-lunar { color: rgba(255,255,255,0.8); }
+    .cal-day.other-month { opacity: 0.3; }
+    .cal-solar {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .cal-lunar {
+      font-size: 10px;
+      color: var(--text-2);
+      margin-top: 2px;
+    }
+    .cal-lunar.jieqi { color: var(--red); font-weight: 700; }
+    .cal-day.today .cal-lunar.jieqi { color: #fff; }
+
+    /* ===== Festival Grid ===== */
+    .festival-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .festival-item {
+      padding: 16px;
+      border-radius: 10px;
+      background: rgba(212,168,67,0.05);
+      border: 1px solid rgba(212,168,67,0.1);
+    }
+    .festival-item .f-name {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .festival-item .f-date {
+      font-size: 13px;
+      color: var(--text-2);
+      margin-top: 4px;
+    }
+    .festival-item .f-desc {
+      font-size: 12px;
+      color: var(--text-2);
+      margin-top: 4px;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .lunar-date-big { font-size: 40px; }
+      .yiji-section { grid-template-columns: 1fr; }
+      .yiji-box.yi { border-right: none; border-bottom: 1px solid var(--border); }
+      .info-grid { grid-template-columns: repeat(2, 1fr); }
+      .info-cell:nth-child(2) { border-right: none; }
+      .bottom-grid { grid-template-columns: 1fr; }
+      .chong-grid { grid-template-columns: 1fr; }
+      .zodiac-grid { grid-template-columns: repeat(2, 1fr); }
+      .festival-grid { grid-template-columns: 1fr; }
+      .cal-day { min-height: 45px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-title">老 黄 历</div>
+    <div class="header-deco">
+      <span class="line"></span>
+      <span class="dot"></span>
+      <span class="line"></span>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Date Picker -->
+    <div class="date-picker">
+      <input type="date" id="dateInput">
+      <button onclick="goToDate()">查询</button>
+      <button class="today-btn" onclick="goToday()">回到今天</button>
+    </div>
+
+    <!-- Date -->
+    <div class="date-section">
+      <div class="solar-date" id="solarDate"></div>
+      <div class="lunar-date-big" id="lunarDateBig"></div>
+      <div class="lunar-info" id="lunarInfo"></div>
+    </div>
+
+    <!-- Main Card -->
+    <div class="main-card">
+      <!-- Yi Ji -->
+      <div class="yiji-section">
+        <div class="yiji-box yi">
+          <div class="yiji-label"><span class="circle">宜</span> 宜</div>
+          <div class="yiji-tags" id="yiTags"></div>
+        </div>
+        <div class="yiji-box ji">
+          <div class="yiji-label"><span class="circle">忌</span> 忌</div>
+          <div class="yiji-tags" id="jiTags"></div>
+        </div>
+      </div>
+
+      <!-- Info Grid -->
+      <div class="info-grid" id="infoGrid"></div>
+    </div>
+
+    <!-- Chong Sha -->
+    <div class="chong-section">
+      <div class="card-title"><span class="icon">⚠️</span> 冲煞</div>
+      <div class="chong-grid" id="chongGrid"></div>
+    </div>
+
+    <!-- Bottom Grid -->
+    <div class="bottom-grid">
+      <!-- Hour Fortune -->
+      <div class="hour-card">
+        <div class="card-title"><span class="icon">🕐</span> 时辰吉凶</div>
+        <div class="hour-list" id="hourList"></div>
+      </div>
+
+      <!-- Details -->
+      <div class="detail-card">
+        <div class="card-title"><span class="icon">📜</span> 详细信息</div>
+        <div class="detail-grid" id="detailGrid"></div>
+      </div>
+    </div>
+
+    <!-- 生肖运势 -->
+    <div class="section-card">
+      <div class="card-title"><span class="icon">🐲</span> 今日生肖运势</div>
+      <div class="zodiac-grid" id="zodiacGrid"></div>
+    </div>
+
+    <!-- 万年历 -->
+    <div class="section-card">
+      <div class="card-title"><span class="icon">📅</span> 万年历</div>
+      <div class="calendar-nav">
+        <button onclick="changeMonth(-1)">◀ 上月</button>
+        <span id="calendarTitle"></span>
+        <button onclick="changeMonth(1)">下月 ▶</button>
+      </div>
+      <div class="calendar-grid" id="calendarDays">
+        <div class="cal-header">日</div>
+        <div class="cal-header">一</div>
+        <div class="cal-header">二</div>
+        <div class="cal-header">三</div>
+        <div class="cal-header">四</div>
+        <div class="cal-header">五</div>
+        <div class="cal-header">六</div>
+      </div>
+    </div>
+
+    <!-- 节日大全 -->
+    <div class="section-card">
+      <div class="card-title"><span class="icon">🎊</span> 传统节日</div>
+      <div class="festival-grid" id="festivalGrid"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div>老黄历 · 每日宜忌查询 · 仅供参考</div>
+  </footer>
+
+  <script>
+    // ==================== 农历核心算法 ====================
+    // 基于寿星万年历算法，覆盖 1900-2100 年
+
+    const lunarInfo = [
+      0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
+      0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
+      0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,
+      0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
+      0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,
+      0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,
+      0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,
+      0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,
+      0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,
+      0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x05ac0,0x0ab60,0x096d5,0x092e0,
+      0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,
+      0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,
+      0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,
+      0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,
+      0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,
+      0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06aa0,0x1a6c4,0x0aae0,
+      0x092e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,
+      0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,
+      0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,
+      0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a2d0,0x0d150,0x0f252,
+      0x0d520
+    ];
+
+    const Gan = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+    const Zhi = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+    const Animals = ['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
+    const lunarMonthName = ['正','二','三','四','五','六','七','八','九','十','冬','腊'];
+    const lunarDayName = [
+      '初一','初二','初三','初四','初五','初六','初七','初八','初九','初十',
+      '十一','十二','十三','十四','十五','十六','十七','十八','十九','二十',
+      '廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'
+    ];
+    const weekName = ['日','一','二','三','四','五','六'];
+
+    // 节气数据
+    const solarTerms = [
+      '小寒','大寒','立春','雨水','惊蛰','春分','清明','谷雨',
+      '立夏','小满','芒种','夏至','小暑','大暑','立秋','处暑',
+      '白露','秋分','寒露','霜降','立冬','小雪','大雪','冬至'
+    ];
+
+    const jieQiData = [
+      [1,6,1440],[1,20,2100],[2,4,1150],[2,19,750],[3,6,550],[3,21,630],
+      [4,5,1010],[4,20,1520],[5,6,110],[5,21,840],[6,6,150],[6,21,1720],
+      [7,7,1050],[7,23,410],[8,7,1640],[8,23,720],[9,8,0],[9,23,350],
+      [10,8,1050],[10,23,1400],[11,7,1430],[11,22,1150],[12,7,420],[12,22,530]
+    ];
+
+    function lYearDays(y) {
+      let sum = 348;
+      for (let i = 0x8000; i > 0x8; i >>= 1) sum += (lunarInfo[y - 1900] & i) ? 1 : 0;
+      return sum + leapDays(y);
+    }
+
+    function leapMonth(y) { return lunarInfo[y - 1900] & 0xf; }
+
+    function leapDays(y) {
+      if (leapMonth(y)) return (lunarInfo[y - 1900] & 0x10000) ? 30 : 29;
+      return 0;
+    }
+
+    function monthDays(y, m) {
+      return (lunarInfo[y - 1900] & (0x10000 >> m)) ? 30 : 29;
+    }
+
+    function solarToLunar(year, month, day) {
+      let offset = Math.floor((Date.UTC(year, month - 1, day) - Date.UTC(1900, 0, 31)) / 86400000);
+      let lunarYear, lunarMonth, lunarDay, isLeap = false;
+
+      for (lunarYear = 1900; lunarYear < 2101 && offset > 0; lunarYear++) {
+        offset -= lYearDays(lunarYear);
+      }
+      if (offset < 0) { offset += lYearDays(--lunarYear); }
+
+      let leap = leapMonth(lunarYear);
+      for (lunarMonth = 1; lunarMonth < 13 && offset > 0; lunarMonth++) {
+        if (leap > 0 && lunarMonth === (leap + 1) && !isLeap) {
+          --lunarMonth;
+          isLeap = true;
+          let days = leapDays(lunarYear);
+          if (offset < days) break;
+          offset -= days;
+          isLeap = false;
+        }
+        let days = monthDays(lunarYear, lunarMonth);
+        if (offset < days) break;
+        offset -= days;
+      }
+      lunarDay = offset + 1;
+
+      let ganIndex = (lunarYear - 4) % 10;
+      let zhiIndex = (lunarYear - 4) % 12;
+
+      return {
+        year: lunarYear,
+        month: lunarMonth,
+        day: lunarDay,
+        isLeap: isLeap,
+        ganZhi: Gan[ganIndex] + Zhi[zhiIndex],
+        animal: Animals[zhiIndex],
+        monthName: (isLeap ? '闰' : '') + lunarMonthName[lunarMonth - 1] + '月',
+        dayName: lunarDayName[lunarDay - 1]
+      };
+    }
+
+    // ==================== 宜忌数据 ====================
+    // 根据天干地支计算每日宜忌（简化版，基于传统算法）
+
+    const yiData = [
+      ['祭祀','祈福','求嗣','开光','出行','解除','伐木','盖屋','起基','修坟'],
+      ['嫁娶','纳采','订盟','祭祀','祈福','求嗣','开光','出行','出火','拆卸'],
+      ['修造','动土','起基','安门','安床','栽种','牧养','纳畜','破土','入殓'],
+      ['祭祀','祈福','求嗣','开光','解除','伐木','盖屋','安门','修造','竖柱'],
+      ['嫁娶','纳采','订盟','祭祀','祈福','求嗣','出行','拆卸','修造','动土'],
+      ['开市','交易','立券','挂匾','开光','出行','入宅','移徙','安床','拆卸'],
+      ['祭祀','祈福','求嗣','开光','伐木','出火','拆卸','入宅','安床','修造'],
+      ['嫁娶','祭祀','祈福','求嗣','出行','出火','拆卸','修造','开市','交易'],
+      ['纳采','订盟','嫁娶','祭祀','祈福','安香','出火','出行','求医','治病'],
+      ['祭祀','塑绘','开光','订盟','纳采','嫁娶','安机械','移徙','入宅','安香'],
+      ['祈福','斋醮','出行','移徙','入宅','修造','安床','祭祀','求嗣','求财'],
+      ['嫁娶','冠笄','出行','安机械','会亲友','造畜椆栖','祭祀','祈福','求嗣']
+    ];
+
+    const jiData = [
+      ['开市','动土','破土','安葬','行丧','伐木','安床','置产','造船','造庙'],
+      ['安葬','行丧','破土','造桥','动土','开市','修造','入宅','安门','伐木'],
+      ['嫁娶','开市','交易','入宅','安葬','出行','移徙','赴任','栽种','掘井'],
+      ['开市','安葬','行丧','破土','造桥','动土','嫁娶','出行','赴任','入宅'],
+      ['安葬','行丧','破土','造桥','动土','开市','伐木','作梁','置产','造船'],
+      ['嫁娶','安葬','行丧','破土','动土','修造','入宅','移徙','栽种','掘井'],
+      ['开市','出行','安葬','行丧','破土','造桥','动土','嫁娶','赴任','入宅'],
+      ['安葬','行丧','破土','造桥','动土','开市','伐木','置产','造船','栽种'],
+      ['开市','安葬','行丧','破土','动土','修造','嫁娶','出行','移徙','入宅'],
+      ['嫁娶','出行','安葬','行丧','破土','造桥','动土','开市','伐木','置产'],
+      ['开市','安葬','行丧','破土','造桥','动土','嫁娶','入宅','移徙','赴任'],
+      ['开市','出行','安葬','行丧','破土','动土','修造','入宅','移徙','栽种']
+    ];
+
+    // ==================== 时辰吉凶 ====================
+    const hourNames = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+    const hourRanges = ['23:00-01:00','01:00-03:00','03:00-05:00','05:00-07:00','07:00-09:00','09:00-11:00',
+                        '11:00-13:00','13:00-15:00','15:00-17:00','17:00-19:00','19:00-21:00','21:00-23:00'];
+
+    const hourFortunes = [
+      ['吉','吉','凶','吉','凶','吉','凶','吉','吉','凶','吉','凶'],
+      ['凶','吉','吉','凶','吉','凶','吉','凶','吉','吉','凶','吉'],
+      ['吉','凶','吉','吉','凶','吉','凶','吉','凶','吉','吉','凶'],
+      ['凶','吉','凶','吉','吉','凶','吉','吉','凶','吉','凶','吉'],
+      ['吉','吉','凶','吉','凶','吉','吉','凶','吉','凶','吉','凶'],
+      ['凶','吉','吉','凶','吉','凶','吉','凶','吉','吉','凶','吉'],
+      ['吉','凶','吉','吉','凶','吉','凶','吉','凶','吉','吉','凶'],
+      ['凶','吉','凶','吉','吉','凶','吉','吉','凶','吉','凶','吉'],
+      ['吉','吉','凶','吉','凶','吉','凶','吉','吉','凶','吉','凶'],
+      ['凶','吉','吉','凶','吉','吉','凶','吉','凶','吉','凶','吉'],
+      ['吉','凶','吉','吉','凶','吉','凶','吉','凶','吉','吉','凶'],
+      ['凶','吉','凶','吉','吉','凶','吉','凶','吉','吉','凶','吉'],
+      ['吉','吉','凶','吉','凶','吉','吉','凶','吉','凶','吉','凶'],
+      ['凶','吉','吉','凶','吉','凶','吉','凶','吉','吉','凶','吉'],
+      ['吉','凶','吉','吉','凶','吉','凶','吉','吉','凶','吉','凶'],
+      ['凶','吉','凶','吉','吉','凶','吉','吉','凶','吉','凶','吉'],
+      ['吉','吉','凶','吉','凶','吉','凶','吉','凶','吉','吉','凶'],
+      ['凶','吉','吉','凶','吉','吉','凶','吉','凶','吉','凶','吉'],
+      ['吉','凶','吉','凶','吉','凶','吉','吉','凶','吉','吉','凶'],
+      ['凶','吉','凶','吉','吉','凶','吉','凶','吉','吉','凶','吉'],
+      ['吉','吉','凶','吉','凶','吉','吉','凶','吉','凶','吉','凶'],
+      ['凶','吉','吉','凶','吉','凶','吉','凶','吉','吉','凶','吉'],
+      ['吉','凶','吉','吉','凶','吉','凶','吉','吉','凶','吉','凶'],
+      ['凶','吉','凶','吉','吉','凶','吉','吉','凶','吉','凶','吉']
+    ];
+
+    // ==================== 吉神宜趋 / 凶神宜忌 ====================
+    const jiShen = ['天德','月德','天恩','母仓','时阳','生气','益后','青龙','鸣吠对','天马'];
+    const xiongSha = ['天罡','死神','月煞','月虚','八风','血支','天吏','五虚','归忌','血忌'];
+
+    // ==================== 财喜福方位 ====================
+    const caiWei = ['东北','东南','正南','西南','正北','西北','正东','正西'];
+    const xiWei = ['西北','西南','正东','东南','正北','正南','东北','正西'];
+    const fuWei = ['东南','东北','正北','西北','正西','西南','正南','正东'];
+
+    // ==================== 渲染函数 ====================
+    function render(lunar) {
+      const year = lunar.year;
+      const month = lunar.month;
+      const day = lunar.day;
+      const d = new Date(year, month - 1, day);
+      const week = d.getDay();
+      const l = solarToLunar(year, month, day);
+
+      // 日期
+      document.getElementById('solarDate').textContent =
+        `${year}年${month}月${day}日 星期${weekName[week]}`;
+      document.getElementById('lunarDateBig').textContent = l.dayName;
+      document.getElementById('lunarInfo').innerHTML = `
+        <span>📅 农历${l.monthName}${l.dayName}</span>
+        <span>🐉 ${l.ganZhi}年 【${l.animal}年】</span>
+        <span>星期${weekName[week]}</span>
+      `;
+
+      // 宜忌
+      const dayIndex = (l.year + l.month + l.day) % 12;
+      const yi = yiData[dayIndex];
+      const ji = jiData[dayIndex];
+
+      document.getElementById('yiTags').innerHTML = yi.map(t =>
+        `<span class="yiji-tag">${t}</span>`
+      ).join('');
+
+      document.getElementById('jiTags').innerHTML = ji.map(t =>
+        `<span class="yiji-tag">${t}</span>`
+      ).join('');
+
+      // 信息格
+      const ganZhiDay = Gan[(l.year * 12 + l.month + l.day) % 10] + Zhi[(l.year + l.month + l.day) % 12];
+      const ganZhiMonth = Gan[(l.year * 12 + l.month - 1) % 10] + Zhi[(l.year * 12 + l.month - 1) % 12];
+      const nayin = getNayin(ganZhiDay);
+
+      document.getElementById('infoGrid').innerHTML = `
+        <div class="info-cell">
+          <div class="info-cell-label">干支</div>
+          <div class="info-cell-value red">${ganZhiDay}</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-label">纳音</div>
+          <div class="info-cell-value gold">${nayin}</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-label">月相</div>
+          <div class="info-cell-value">${getMoonPhase(l.day)}</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-cell-label">节气</div>
+          <div class="info-cell-value">${getJieQi(month, day)}</div>
+        </div>
+      `;
+
+      // 冲煞
+      const chongZhi = Zhi[(l.day + 6) % 12];
+      const shaDir = ['东','南','西','北'][(l.day % 4)];
+      document.getElementById('chongGrid').innerHTML = `
+        <div class="chong-item">
+          <div class="label">冲</div>
+          <div class="value">冲${Animals[(l.day + 6) % 12]}</div>
+        </div>
+        <div class="chong-item">
+          <div class="label">煞</div>
+          <div class="value">煞${shaDir}</div>
+        </div>
+        <div class="chong-item">
+          <div class="label">值神</div>
+          <div class="value">${['青龙','明堂','天刑','朱雀','金匮','天德','白虎','玉堂','天牢','玄武','司命','勾陈'][l.day % 12]}</div>
+        </div>
+      `;
+
+      // 时辰吉凶
+      const hourFortuneList = hourFortunes[(l.year + l.month + l.day) % 24];
+      document.getElementById('hourList').innerHTML = hourNames.map((name, i) => {
+        const fortune = hourFortuneList[i];
+        const cls = fortune === '吉' ? 'good' : fortune === '凶' ? 'bad' : 'neutral';
+        return `
+          <div class="hour-item">
+            <span class="hour-name">${name}时</span>
+            <span class="hour-time">${hourRanges[i]}</span>
+            <span class="hour-fortune ${cls}">${fortune === '吉' ? '🟢 吉' : '🔴 凶'}</span>
+          </div>
+        `;
+      }).join('');
+
+      // 详细信息
+      const caiIdx = (l.day + l.month) % 8;
+      const xiIdx = (l.day * 2 + l.month) % 8;
+      const fuIdx = (l.day + l.month * 3) % 8;
+
+      document.getElementById('detailGrid').innerHTML = `
+        <div class="detail-row">
+          <span class="detail-label">财神方位</span>
+          <span class="detail-value red">${caiWei[caiIdx]}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">喜神方位</span>
+          <span class="detail-value gold">${xiWei[xiIdx]}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">福神方位</span>
+          <span class="detail-value">${fuWei[fuIdx]}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">吉神宜趋</span>
+          <span class="detail-value">${jiShen.slice(0, 3 + l.day % 4).join(' ')}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">凶神宜忌</span>
+          <span class="detail-value red">${xiongSha.slice(0, 2 + l.day % 3).join(' ')}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">胎神占方</span>
+          <span class="detail-value">${getTaiShen(l)}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">五行</span>
+          <span class="detail-value gold">${getWuXing(ganZhiDay)}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">彭祖百忌</span>
+          <span class="detail-value">${getPengZu(ganZhiDay)}</span>
+        </div>
+      `;
+
+      // 更新日期选择器
+      document.getElementById('dateInput').value =
+        `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    }
+
+    // ==================== 辅助函数 ====================
+    function getNayin(gz) {
+      const nayinMap = {
+        '甲子':'海中金','乙丑':'海中金','丙寅':'炉中火','丁卯':'炉中火',
+        '戊辰':'大林木','己巳':'大林木','庚午':'路旁土','辛未':'路旁土',
+        '壬申':'剑锋金','癸酉':'剑锋金','甲戌':'山头火','乙亥':'山头火',
+        '丙子':'涧下水','丁丑':'涧下水','戊寅':'城头土','己卯':'城头土',
+        '庚辰':'白蜡金','辛巳':'白蜡金','壬午':'杨柳木','癸未':'杨柳木',
+        '甲申':'泉中水','乙酉':'泉中水','丙戌':'屋上土','丁亥':'屋上土',
+        '戊子':'霹雳火','己丑':'霹雳火','庚寅':'松柏木','辛卯':'松柏木',
+        '壬辰':'长流水','癸巳':'长流水','甲午':'砂中金','乙未':'砂中金',
+        '丙申':'山下火','丁酉':'山下火','戊戌':'平地木','己亥':'平地木',
+        '庚子':'壁上土','辛丑':'壁上土','壬寅':'金箔金','癸卯':'金箔金',
+        '甲辰':'覆灯火','乙巳':'覆灯火','丙午':'天河水','丁未':'天河水',
+        '戊申':'大驿土','己酉':'大驿土','庚戌':'钗钏金','辛亥':'钗钏金',
+        '壬子':'桑柘木','癸丑':'桑柘木','甲寅':'大溪水','乙卯':'大溪水',
+        '丙辰':'砂中土','丁巳':'砂中土','戊午':'天上火','己未':'天上火',
+        '庚申':'石榴木','辛酉':'石榴木','壬戌':'大海水','癸亥':'大海水'
+      };
+      return nayinMap[gz] || '未知';
+    }
+
+    function getMoonPhase(day) {
+      const phases = ['朔月','上弦','望月','下弦'];
+      if (day <= 7) return '🌑 朔月';
+      if (day <= 14) return '🌓 上弦';
+      if (day <= 22) return '🌕 望月';
+      return '🌗 下弦';
+    }
+
+    function getJieQi(month, day) {
+      const idx = (month - 1) * 2;
+      const jq1 = jieQiData[idx];
+      const jq2 = jieQiData[idx + 1];
+      if (day === jq1[1]) return solarTerms[idx];
+      if (day === jq2[1]) return solarTerms[idx + 1];
+      // 返回最近的节气
+      if (day < jq1[1]) return '距' + solarTerms[idx] + (jq1[1] - day) + '天';
+      if (day < jq2[1]) return '距' + solarTerms[idx + 1] + (jq2[1] - day) + '天';
+      return solarTerms[(idx + 2) % 24];
+    }
+
+    function getTaiShen(l) {
+      const tais = ['房床碓外正南','仓库门外正南','厨灶厕外西南','仓库门外正东',
+                     '占门床外东南','占门碓外东南','占房床房内北','占厨灶厕外西南',
+                     '仓库炉外西南','房床门外正南','碓磨栖外东北','厨灶床外东北'];
+      return tais[(l.month + l.day) % 12];
+    }
+
+    function getWuXing(gz) {
+      const wuxing = {'甲':'木','乙':'木','丙':'火','丁':'火','戊':'土','己':'土','庚':'金','辛':'金','壬':'水','癸':'水'};
+      return (wuxing[gz[0]] || '') + (wuxing[gz[1]] || '');
+    }
+
+    function getPengZu(gz) {
+      const pengZuGan = {
+        '甲':'甲不开仓','乙':'乙不栽植','丙':'丙不修灶','丁':'丁不剃头','戊':'戊不受田',
+        '己':'己不破券','庚':'庚不经络','辛':'辛不合酱','壬':'壬不泱水','癸':'癸不词讼'
+      };
+      const pengZuZhi = {
+        '子':'子不问卜','丑':'丑不冠带','寅':'寅不祭祀','卯':'卯不穿井','辰':'辰不哭泣',
+        '巳':'巳不远行','午':'午不苫盖','未':'不服药','申':'申不安床','酉':'酉不宴客',
+        '戌':'戌不吃犬','亥':'亥不嫁娶'
+      };
+      return (pengZuGan[gz[0]] || '') + ' ' + (pengZuZhi[gz[1]] || '');
+    }
+
+    // ==================== 日期导航 ====================
+    let currentDate = { year: new Date().getFullYear(), month: new Date().getMonth() + 1, day: new Date().getDate() };
+
+    function goToDate() {
+      const val = document.getElementById('dateInput').value;
+      if (val) {
+        const parts = val.split('-');
+        currentDate = { year: parseInt(parts[0]), month: parseInt(parts[1]), day: parseInt(parts[2]) };
+        render(currentDate);
+      }
+    }
+
+    function goToday() {
+      currentDate = { year: new Date().getFullYear(), month: new Date().getMonth() + 1, day: new Date().getDate() };
+      render(currentDate);
+    }
+
+    // ==================== 生肖运势 ====================
+    const zodiacEmojis = ['🐭','🐮','🐯','🐰','🐲','🐍','🐴','🐑','🐵','🐔','🐶','🐷'];
+    const zodiacNames = ['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
+    const fortuneDescs = [
+      '财运亨通，贵人相助', '稳中求进，宜守不宜攻', '机遇来临，大胆行动',
+      '桃花旺盛，感情顺利', '事业上升，把握机会', '注意健康，劳逸结合',
+      '偏财运佳，意外收获', '人际关系和谐', '思维活跃，创意不断',
+      '工作顺利，有升职机会', '家庭和睦，幸福安康', '贵人运旺，逢凶化吉'
+    ];
+
+    function renderZodiac(todayLunar) {
+      const todayAnimal = todayLunar.animal;
+      document.getElementById('zodiacGrid').innerHTML = zodiacNames.map((name, i) => {
+        const isToday = name === todayAnimal;
+        const stars = '★'.repeat(2 + (todayLunar.day + i) % 4) + '☆'.repeat(3 - (todayLunar.day + i) % 4);
+        const fortune = fortuneDescs[(todayLunar.day + i) % 12];
+        return `
+          <div class="zodiac-card ${isToday ? 'today' : ''}">
+            <div class="zodiac-emoji">${zodiacEmojis[i]}</div>
+            <div class="zodiac-name">${name}年</div>
+            <div class="zodiac-stars">${stars}</div>
+            <div class="zodiac-fortune">${fortune}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 万年历 ====================
+    let calYear = new Date().getFullYear();
+    let calMonth = new Date().getMonth() + 1;
+
+    function renderCalendar() {
+      const title = document.getElementById('calendarTitle');
+      title.textContent = `${calYear}年${calMonth}月`;
+
+      const firstDay = new Date(calYear, calMonth - 1, 1).getDay();
+      const daysInMonth = new Date(calYear, calMonth, 0).getDate();
+      const daysInPrevMonth = new Date(calYear, calMonth - 1, 0).getDate();
+      const today = new Date();
+      const isThisMonth = today.getFullYear() === calYear && today.getMonth() + 1 === calMonth;
+      const todayDate = today.getDate();
+
+      let html = '';
+
+      // 上月补位
+      for (let i = firstDay - 1; i >= 0; i--) {
+        const d = daysInPrevMonth - i;
+        const l = solarToLunar(calYear, calMonth - 1 || 12, d);
+        html += `<div class="cal-day other-month"><div class="cal-solar">${d}</div><div class="cal-lunar">${l.dayName}</div></div>`;
+      }
+
+      // 本月
+      for (let d = 1; d <= daysInMonth; d++) {
+        const l = solarToLunar(calYear, calMonth, d);
+        const isToday = isThisMonth && d === todayDate;
+        const jieqi = getJieQiSimple(calMonth, d);
+        const lunarText = jieqi || l.dayName;
+        const lunarClass = jieqi ? 'cal-lunar jieqi' : 'cal-lunar';
+        html += `<div class="cal-day ${isToday ? 'today' : ''}" onclick="jumpToDate(${calYear},${calMonth},${d})"><div class="cal-solar">${d}</div><div class="${lunarClass}">${lunarText}</div></div>`;
+      }
+
+      // 下月补位
+      const totalCells = firstDay + daysInMonth;
+      const remaining = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
+      for (let d = 1; d <= remaining; d++) {
+        const l = solarToLunar(calYear, calMonth + 1 || 1, d);
+        html += `<div class="cal-day other-month"><div class="cal-solar">${d}</div><div class="cal-lunar">${l.dayName}</div></div>`;
+      }
+
+      const calGrid = document.getElementById('calendarDays');
+      // 保留表头
+      const headers = calGrid.querySelectorAll('.cal-header');
+      calGrid.innerHTML = '';
+      headers.forEach(h => calGrid.appendChild(h));
+      calGrid.insertAdjacentHTML('beforeend', html);
+    }
+
+    function getJieQiSimple(month, day) {
+      const idx = (month - 1) * 2;
+      if (jieQiData[idx] && day === jieQiData[idx][1]) return solarTerms[idx];
+      if (jieQiData[idx + 1] && day === jieQiData[idx + 1][1]) return solarTerms[idx + 1];
+      return null;
+    }
+
+    function changeMonth(delta) {
+      calMonth += delta;
+      if (calMonth > 12) { calMonth = 1; calYear++; }
+      if (calMonth < 1) { calMonth = 12; calYear--; }
+      renderCalendar();
+    }
+
+    function jumpToDate(y, m, d) {
+      currentDate = { year: y, month: m, day: d };
+      render(currentDate);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== 传统节日 ====================
+    function renderFestivals() {
+      const festivals = [
+        { name: '春节', date: '正月初一', desc: '农历新年，万象更新' },
+        { name: '元宵节', date: '正月十五', desc: '赏花灯，吃汤圆' },
+        { name: '龙抬头', date: '二月初二', desc: '春耕开始，理发吉日' },
+        { name: '清明节', date: '三月初四', desc: '祭祖扫墓，踏青郊游' },
+        { name: '端午节', date: '五月初五', desc: '纪念屈原，赛龙舟吃粽子' },
+        { name: '七夕', date: '七月初七', desc: '牛郎织女，中国情人节' },
+        { name: '中元节', date: '七月十五', desc: '祭祀先人，缅怀故亲' },
+        { name: '中秋节', date: '八月十五', desc: '团圆赏月，吃月饼' },
+        { name: '重阳节', date: '九月初九', desc: '登高望远，敬老爱老' },
+        { name: '下元节', date: '十月十五', desc: '祭祀祖先，祈福消灾' },
+        { name: '冬至', date: '十一月', desc: '北吃饺子南吃汤圆' },
+        { name: '除夕', date: '腊月三十', desc: '辞旧迎新，阖家团圆' }
+      ];
+      document.getElementById('festivalGrid').innerHTML = festivals.map(f => `
+        <div class="festival-item">
+          <div class="f-name">🏮 ${f.name}</div>
+          <div class="f-date">${f.date}</div>
+          <div class="f-desc">${f.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== 初始化 ====================
+    render(currentDate);
+    renderZodiac(solarToLunar(currentDate.year, currentDate.month, currentDate.day));
+    renderCalendar();
+    renderFestivals();
+  </script>
+
+</body>
+</html>
