@@ -1485,7 +1485,7 @@
     function filterGoodDays(type) {
       goodDayFilter = type;
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      event.target.classList.add('active');
+      if (typeof event !== 'undefined' && event.target) event.target.classList.add('active');
       renderGoodDays();
     }
 
