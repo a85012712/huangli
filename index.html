@@ -1589,7 +1589,7 @@
       // 按日期排序
       candidates.sort((a, b) => a.month * 100 + a.day - (b.month * 100 + b.day));
 
-      renderMarriageResults(candidates, groomLunar, brideLunar, isHe, isSanHe, isChong);
+      renderMarriageResults(candidates, groomLunar, brideLunar, isHe, isSanHe, isChong, year);
     }
 
     function buildReason(lunar, isHe, isSanHe, isChong, weekDay) {
@@ -1603,7 +1603,7 @@
       return reasons.join('；');
     }
 
-    function renderMarriageResults(candidates, groomLunar, brideLunar, isHe, isSanHe, isChong) {
+    function renderMarriageResults(candidates, groomLunar, brideLunar, isHe, isSanHe, isChong, year) {
       const result = document.getElementById('marriageResult');
 
       // 属相配对结果
