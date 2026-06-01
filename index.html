@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>鑰侀粍鍘?鈥?姣忔棩瀹滃繉鏌ヨ</title>
+  <title>老黄历 — 每日宜忌查询</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -740,7 +740,7 @@
 <body>
 
   <header>
-    <div class="header-title">鑰?榛?鍘?/div>
+    <div class="header-title">老 黄 历</div>
     <div class="header-deco">
       <span class="line"></span>
       <span class="dot"></span>
@@ -752,8 +752,8 @@
     <!-- Date Picker -->
     <div class="date-picker">
       <input type="date" id="dateInput">
-      <button onclick="goToDate()">鏌ヨ</button>
-      <button class="today-btn" onclick="goToday()">鍥炲埌浠婂ぉ</button>
+      <button onclick="goToDate()">查询</button>
+      <button class="today-btn" onclick="goToday()">回到今天</button>
     </div>
 
     <!-- Date -->
@@ -768,11 +768,11 @@
       <!-- Yi Ji -->
       <div class="yiji-section">
         <div class="yiji-box yi">
-          <div class="yiji-label"><span class="circle">瀹?/span> 瀹?/div>
+          <div class="yiji-label"><span class="circle">宜</span> 宜</div>
           <div class="yiji-tags" id="yiTags"></div>
         </div>
         <div class="yiji-box ji">
-          <div class="yiji-label"><span class="circle">蹇?/span> 蹇?/div>
+          <div class="yiji-label"><span class="circle">忌</span> 忌</div>
           <div class="yiji-tags" id="jiTags"></div>
         </div>
       </div>
@@ -783,7 +783,7 @@
 
     <!-- Chong Sha -->
     <div class="chong-section">
-      <div class="card-title"><span class="icon">鈿狅笍</span> 鍐茬厼</div>
+      <div class="card-title"><span class="icon">⚠️</span> 冲煞</div>
       <div class="chong-grid" id="chongGrid"></div>
     </div>
 
@@ -791,101 +791,102 @@
     <div class="bottom-grid">
       <!-- Hour Fortune -->
       <div class="hour-card">
-        <div class="card-title"><span class="icon">馃晲</span> 鏃惰景鍚夊嚩</div>
+        <div class="card-title"><span class="icon">🕐</span> 时辰吉凶</div>
         <div class="hour-list" id="hourList"></div>
       </div>
 
       <!-- Details -->
       <div class="detail-card">
-        <div class="card-title"><span class="icon">馃摐</span> 璇︾粏淇℃伅</div>
+        <div class="card-title"><span class="icon">📜</span> 详细信息</div>
         <div class="detail-grid" id="detailGrid"></div>
       </div>
     </div>
 
-    <!-- 鐢熻倴杩愬娍 -->
+    <!-- 生肖运势 -->
     <div class="section-card">
-      <div class="card-title"><span class="icon">馃惒</span> 浠婃棩鐢熻倴杩愬娍</div>
+      <div class="card-title"><span class="icon">🐲</span> 今日生肖运势</div>
       <div class="zodiac-grid" id="zodiacGrid"></div>
     </div>
 
-    <!-- 涓囧勾鍘?-->
+    <!-- 万年历 -->
     <div class="section-card">
-      <div class="card-title"><span class="icon">馃搮</span> 涓囧勾鍘?/div>
+      <div class="card-title"><span class="icon">📅</span> 万年历</div>
       <div class="calendar-nav">
-        <button onclick="changeMonth(-1)">鈼€ 涓婃湀</button>
+        <button onclick="changeMonth(-1)">◀ 上月</button>
         <span id="calendarTitle"></span>
-        <button onclick="changeMonth(1)">涓嬫湀 鈻?/button>
+        <button onclick="changeMonth(1)">下月 ▶</button>
       </div>
       <div class="calendar-grid" id="calendarDays">
-        <div class="cal-header">鏃?/div>
-        <div class="cal-header">涓€</div>
-        <div class="cal-header">浜?/div>
-        <div class="cal-header">涓?/div>
-        <div class="cal-header">鍥?/div>
-        <div class="cal-header">浜?/div>
-        <div class="cal-header">鍏?/div>
+        <div class="cal-header">日</div>
+        <div class="cal-header">一</div>
+        <div class="cal-header">二</div>
+        <div class="cal-header">三</div>
+        <div class="cal-header">四</div>
+        <div class="cal-header">五</div>
+        <div class="cal-header">六</div>
       </div>
     </div>
 
-    <!-- 鑺傛棩澶у叏 -->
+    <!-- 节日大全 -->
     <div class="section-card">
-      <div class="card-title"><span class="icon">馃帄</span> 浼犵粺鑺傛棩</div>
+      <div class="card-title"><span class="icon">🎊</span> 传统节日</div>
       <div class="festival-grid" id="festivalGrid"></div>
     </div>
 
-    <!-- 濂芥棩瀛愭煡璇?-->
+    <!-- 好日子查询 -->
     <div class="section-card">
-      <div class="card-title"><span class="icon">馃搮</span> 濂芥棩瀛愭煡璇?路 濠氫抚瀚佸ǘ鎷╁悏</div>
+      <div class="card-title"><span class="icon">📅</span> 好日子查询 · 婚丧嫁娶择吉</div>
       <div class="good-day-filter">
-        <button class="filter-btn active" onclick="filterGoodDays('all')">鍏ㄩ儴</button>
-        <button class="filter-btn" onclick="filterGoodDays('wedding')">馃拲 瀚佸ǘ</button>
-        <button class="filter-btn" onclick="filterGoodDays('move')">馃彔 鎼縼</button>
-        <button class="filter-btn" onclick="filterGoodDays('open')">馃彧 寮€涓?/button>
-        <button class="filter-btn" onclick="filterGoodDays('build')">馃敤 鍔ㄥ湡</button>
-        <button class="filter-btn" onclick="filterGoodDays('bury')">鈿帮笍 瀹夎懍</button>
+        <button class="filter-btn active" onclick="filterGoodDays('all')">全部</button>
+        <button class="filter-btn" onclick="filterGoodDays('wedding')">💍 嫁娶</button>
+        <button class="filter-btn" onclick="filterGoodDays('move')">🏠 搬迁</button>
+        <button class="filter-btn" onclick="filterGoodDays('open')">🏪 开业</button>
+        <button class="filter-btn" onclick="filterGoodDays('build')">🔨 动土</button>
+        <button class="filter-btn" onclick="filterGoodDays('bury')">⚰️ 安葬</button>
       </div>
       <div class="good-day-month">
-        <button onclick="changeGoodDayMonth(-1)">鈼€</button>
+        <button onclick="changeGoodDayMonth(-1)">◀</button>
         <span id="goodDayTitle"></span>
-        <button onclick="changeGoodDayMonth(1)">鈻?/button>
+        <button onclick="changeGoodDayMonth(1)">▶</button>
       </div>
       <div id="goodDayList"></div>
     </div>
 
-    <!-- 鍚堝鎷╂棩 -->
+    <!-- 合婚择日 -->
     <div class="section-card">
-      <div class="card-title"><span class="icon">馃拲</span> 鍚堝鎷╂棩 路 杈撳叆鐢熻景绠楀ソ鏃ュ瓙</div>
+      <div class="card-title"><span class="icon">💍</span> 合婚择日 · 输入生辰算好日子</div>
       <div class="marriage-form">
         <div class="marriage-row">
           <div class="marriage-field">
-            <label>馃さ 鏂伴儙鍑虹敓鏃ユ湡</label>
+            <label>🤵 新郎出生日期</label>
             <input type="date" id="groomDate" value="1995-01-15">
           </div>
           <div class="marriage-field">
-            <label>馃懓 鏂板鍑虹敓鏃ユ湡</label>
+            <label>👰 新娘出生日期</label>
             <input type="date" id="brideDate" value="1997-06-20">
           </div>
           <div class="marriage-field">
-            <label>馃搮 鎷╂棩鑼冨洿</label>
+            <label>📅 择日范围</label>
             <select id="marriageYear">
-              <option value="2026">2026骞?/option>
-              <option value="2027">2027骞?/option>
+              <option value="2026">2026年</option>
+              <option value="2027">2027年</option>
             </select>
           </div>
         </div>
-        <button class="btn-calc" onclick="calcMarriageDates()">馃敭 寮€濮嬬畻鏃ュ瓙</button>
+        <button class="btn-calc" onclick="calcMarriageDates()">🔮 开始算日子</button>
       </div>
       <div id="marriageResult"></div>
     </div>
   </div>
 
   <footer>
-    <div>鑰侀粍鍘?路 姣忔棩瀹滃繉鏌ヨ 路 浠呬緵鍙傝€?/div>
+    <div>老黄历 · 每日宜忌查询 · 仅供参考</div>
   </footer>
 
   <script>
-    // ==================== 鍐滃巻鏍稿績绠楁硶 ====================
-    // 鍩轰簬瀵挎槦涓囧勾鍘嗙畻娉曪紝瑕嗙洊 1900-2100 骞?
+    // ==================== 农历核心算法 ====================
+    // 基于寿星万年历算法，覆盖 1900-2100 年
+
     const lunarInfo = [
       0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
       0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
@@ -910,22 +911,22 @@
       0x0d520
     ];
 
-    const Gan = ['鐢?,'涔?,'涓?,'涓?,'鎴?,'宸?,'搴?,'杈?,'澹?,'鐧?];
-    const Zhi = ['瀛?,'涓?,'瀵?,'鍗?,'杈?,'宸?,'鍗?,'鏈?,'鐢?,'閰?,'鎴?,'浜?];
-    const Animals = ['榧?,'鐗?,'铏?,'鍏?,'榫?,'铔?,'椹?,'缇?,'鐚?,'楦?,'鐙?,'鐚?];
-    const lunarMonthName = ['姝?,'浜?,'涓?,'鍥?,'浜?,'鍏?,'涓?,'鍏?,'涔?,'鍗?,'鍐?,'鑵?];
+    const Gan = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+    const Zhi = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+    const Animals = ['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
+    const lunarMonthName = ['正','二','三','四','五','六','七','八','九','十','冬','腊'];
     const lunarDayName = [
-      '鍒濅竴','鍒濅簩','鍒濅笁','鍒濆洓','鍒濅簲','鍒濆叚','鍒濅竷','鍒濆叓','鍒濅節','鍒濆崄',
-      '鍗佷竴','鍗佷簩','鍗佷笁','鍗佸洓','鍗佷簲','鍗佸叚','鍗佷竷','鍗佸叓','鍗佷節','浜屽崄',
-      '寤夸竴','寤夸簩','寤夸笁','寤垮洓','寤夸簲','寤垮叚','寤夸竷','寤垮叓','寤夸節','涓夊崄'
+      '初一','初二','初三','初四','初五','初六','初七','初八','初九','初十',
+      '十一','十二','十三','十四','十五','十六','十七','十八','十九','二十',
+      '廿一','廿二','廿三','廿四','廿五','廿六','廿七','廿八','廿九','三十'
     ];
-    const weekName = ['鏃?,'涓€','浜?,'涓?,'鍥?,'浜?,'鍏?];
+    const weekName = ['日','一','二','三','四','五','六'];
 
-    // 鑺傛皵鏁版嵁
+    // 节气数据
     const solarTerms = [
-      '灏忓瘨','澶у瘨','绔嬫槬','闆ㄦ按','鎯婅洶','鏄ュ垎','娓呮槑','璋烽洦',
-      '绔嬪','灏忔弧','鑺掔','澶忚嚦','灏忔殤','澶ф殤','绔嬬','澶勬殤',
-      '鐧介湶','绉嬪垎','瀵掗湶','闇滈檷','绔嬪啲','灏忛洩','澶ч洩','鍐嚦'
+      '小寒','大寒','立春','雨水','惊蛰','春分','清明','谷雨',
+      '立夏','小满','芒种','夏至','小暑','大暑','立秋','处暑',
+      '白露','秋分','寒露','霜降','立冬','小雪','大雪','冬至'
     ];
 
     const jieQiData = [
@@ -987,86 +988,86 @@
         isLeap: isLeap,
         ganZhi: Gan[ganIndex] + Zhi[zhiIndex],
         animal: Animals[zhiIndex],
-        monthName: (isLeap ? '闂? : '') + lunarMonthName[lunarMonth - 1] + '鏈?,
+        monthName: (isLeap ? '闰' : '') + lunarMonthName[lunarMonth - 1] + '月',
         dayName: lunarDayName[lunarDay - 1]
       };
     }
 
-    // ==================== 瀹滃繉鏁版嵁 ====================
-    // 鏍规嵁澶╁共鍦版敮璁＄畻姣忔棩瀹滃繉锛堢畝鍖栫増锛屽熀浜庝紶缁熺畻娉曪級
+    // ==================== 宜忌数据 ====================
+    // 根据天干地支计算每日宜忌（简化版，基于传统算法）
 
     const yiData = [
-      ['绁','绁堢','姹傚棧','寮€鍏?,'鍑鸿','瑙ｉ櫎','浼愭湪','鐩栧眿','璧峰熀','淇潫'],
-      ['瀚佸ǘ','绾抽噰','璁㈢洘','绁','绁堢','姹傚棧','寮€鍏?,'鍑鸿','鍑虹伀','鎷嗗嵏'],
-      ['淇€?,'鍔ㄥ湡','璧峰熀','瀹夐棬','瀹夊簥','鏍界','鐗у吇','绾崇暅','鐮村湡','鍏ユ畵'],
-      ['绁','绁堢','姹傚棧','寮€鍏?,'瑙ｉ櫎','浼愭湪','鐩栧眿','瀹夐棬','淇€?,'绔栨煴'],
-      ['瀚佸ǘ','绾抽噰','璁㈢洘','绁','绁堢','姹傚棧','鍑鸿','鎷嗗嵏','淇€?,'鍔ㄥ湡'],
-      ['寮€甯?,'浜ゆ槗','绔嬪埜','鎸傚尵','寮€鍏?,'鍑鸿','鍏ュ畢','绉诲緳','瀹夊簥','鎷嗗嵏'],
-      ['绁','绁堢','姹傚棧','寮€鍏?,'浼愭湪','鍑虹伀','鎷嗗嵏','鍏ュ畢','瀹夊簥','淇€?],
-      ['瀚佸ǘ','绁','绁堢','姹傚棧','鍑鸿','鍑虹伀','鎷嗗嵏','淇€?,'寮€甯?,'浜ゆ槗'],
-      ['绾抽噰','璁㈢洘','瀚佸ǘ','绁','绁堢','瀹夐','鍑虹伀','鍑鸿','姹傚尰','娌荤梾'],
-      ['绁','濉戠粯','寮€鍏?,'璁㈢洘','绾抽噰','瀚佸ǘ','瀹夋満姊?,'绉诲緳','鍏ュ畢','瀹夐'],
-      ['绁堢','鏂嬮啴','鍑鸿','绉诲緳','鍏ュ畢','淇€?,'瀹夊簥','绁','姹傚棧','姹傝储'],
-      ['瀚佸ǘ','鍐犵瑒','鍑鸿','瀹夋満姊?,'浼氫翰鍙?,'閫犵暅妞嗘爾','绁','绁堢','姹傚棧']
+      ['祭祀','祈福','求嗣','开光','出行','解除','伐木','盖屋','起基','修坟'],
+      ['嫁娶','纳采','订盟','祭祀','祈福','求嗣','开光','出行','出火','拆卸'],
+      ['修造','动土','起基','安门','安床','栽种','牧养','纳畜','破土','入殓'],
+      ['祭祀','祈福','求嗣','开光','解除','伐木','盖屋','安门','修造','竖柱'],
+      ['嫁娶','纳采','订盟','祭祀','祈福','求嗣','出行','拆卸','修造','动土'],
+      ['开市','交易','立券','挂匾','开光','出行','入宅','移徙','安床','拆卸'],
+      ['祭祀','祈福','求嗣','开光','伐木','出火','拆卸','入宅','安床','修造'],
+      ['嫁娶','祭祀','祈福','求嗣','出行','出火','拆卸','修造','开市','交易'],
+      ['纳采','订盟','嫁娶','祭祀','祈福','安香','出火','出行','求医','治病'],
+      ['祭祀','塑绘','开光','订盟','纳采','嫁娶','安机械','移徙','入宅','安香'],
+      ['祈福','斋醮','出行','移徙','入宅','修造','安床','祭祀','求嗣','求财'],
+      ['嫁娶','冠笄','出行','安机械','会亲友','造畜椆栖','祭祀','祈福','求嗣']
     ];
 
     const jiData = [
-      ['寮€甯?,'鍔ㄥ湡','鐮村湡','瀹夎懍','琛屼抚','浼愭湪','瀹夊簥','缃骇','閫犺埞','閫犲簷'],
-      ['瀹夎懍','琛屼抚','鐮村湡','閫犳ˉ','鍔ㄥ湡','寮€甯?,'淇€?,'鍏ュ畢','瀹夐棬','浼愭湪'],
-      ['瀚佸ǘ','寮€甯?,'浜ゆ槗','鍏ュ畢','瀹夎懍','鍑鸿','绉诲緳','璧翠换','鏍界','鎺樹簳'],
-      ['寮€甯?,'瀹夎懍','琛屼抚','鐮村湡','閫犳ˉ','鍔ㄥ湡','瀚佸ǘ','鍑鸿','璧翠换','鍏ュ畢'],
-      ['瀹夎懍','琛屼抚','鐮村湡','閫犳ˉ','鍔ㄥ湡','寮€甯?,'浼愭湪','浣滄','缃骇','閫犺埞'],
-      ['瀚佸ǘ','瀹夎懍','琛屼抚','鐮村湡','鍔ㄥ湡','淇€?,'鍏ュ畢','绉诲緳','鏍界','鎺樹簳'],
-      ['寮€甯?,'鍑鸿','瀹夎懍','琛屼抚','鐮村湡','閫犳ˉ','鍔ㄥ湡','瀚佸ǘ','璧翠换','鍏ュ畢'],
-      ['瀹夎懍','琛屼抚','鐮村湡','閫犳ˉ','鍔ㄥ湡','寮€甯?,'浼愭湪','缃骇','閫犺埞','鏍界'],
-      ['寮€甯?,'瀹夎懍','琛屼抚','鐮村湡','鍔ㄥ湡','淇€?,'瀚佸ǘ','鍑鸿','绉诲緳','鍏ュ畢'],
-      ['瀚佸ǘ','鍑鸿','瀹夎懍','琛屼抚','鐮村湡','閫犳ˉ','鍔ㄥ湡','寮€甯?,'浼愭湪','缃骇'],
-      ['寮€甯?,'瀹夎懍','琛屼抚','鐮村湡','閫犳ˉ','鍔ㄥ湡','瀚佸ǘ','鍏ュ畢','绉诲緳','璧翠换'],
-      ['寮€甯?,'鍑鸿','瀹夎懍','琛屼抚','鐮村湡','鍔ㄥ湡','淇€?,'鍏ュ畢','绉诲緳','鏍界']
+      ['开市','动土','破土','安葬','行丧','伐木','安床','置产','造船','造庙'],
+      ['安葬','行丧','破土','造桥','动土','开市','修造','入宅','安门','伐木'],
+      ['嫁娶','开市','交易','入宅','安葬','出行','移徙','赴任','栽种','掘井'],
+      ['开市','安葬','行丧','破土','造桥','动土','嫁娶','出行','赴任','入宅'],
+      ['安葬','行丧','破土','造桥','动土','开市','伐木','作梁','置产','造船'],
+      ['嫁娶','安葬','行丧','破土','动土','修造','入宅','移徙','栽种','掘井'],
+      ['开市','出行','安葬','行丧','破土','造桥','动土','嫁娶','赴任','入宅'],
+      ['安葬','行丧','破土','造桥','动土','开市','伐木','置产','造船','栽种'],
+      ['开市','安葬','行丧','破土','动土','修造','嫁娶','出行','移徙','入宅'],
+      ['嫁娶','出行','安葬','行丧','破土','造桥','动土','开市','伐木','置产'],
+      ['开市','安葬','行丧','破土','造桥','动土','嫁娶','入宅','移徙','赴任'],
+      ['开市','出行','安葬','行丧','破土','动土','修造','入宅','移徙','栽种']
     ];
 
-    // ==================== 鏃惰景鍚夊嚩 ====================
-    const hourNames = ['瀛?,'涓?,'瀵?,'鍗?,'杈?,'宸?,'鍗?,'鏈?,'鐢?,'閰?,'鎴?,'浜?];
+    // ==================== 时辰吉凶 ====================
+    const hourNames = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
     const hourRanges = ['23:00-01:00','01:00-03:00','03:00-05:00','05:00-07:00','07:00-09:00','09:00-11:00',
                         '11:00-13:00','13:00-15:00','15:00-17:00','17:00-19:00','19:00-21:00','21:00-23:00'];
 
     const hourFortunes = [
-      ['鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?],
-      ['鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?],
-      ['鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?],
-      ['鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?],
-      ['鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍑?],
-      ['鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?],
-      ['鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?],
-      ['鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?],
-      ['鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?],
-      ['鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?],
-      ['鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?],
-      ['鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?],
-      ['鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍑?],
-      ['鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?],
-      ['鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?],
-      ['鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?],
-      ['鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?],
-      ['鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?],
-      ['鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?],
-      ['鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?],
-      ['鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍑?],
-      ['鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?],
-      ['鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?],
-      ['鍑?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍚?,'鍑?,'鍚?,'鍑?,'鍚?]
+      ['吉','吉','凶','吉','凶','吉','凶','吉','吉','凶','吉','凶'],
+      ['凶','吉','吉','凶','吉','凶','吉','凶','吉','吉','凶','吉'],
+      ['吉','凶','吉','吉','凶','吉','凶','吉','凶','吉','吉','凶'],
+      ['凶','吉','凶','吉','吉','凶','吉','吉','凶','吉','凶','吉'],
+      ['吉','吉','凶','吉','凶','吉','吉','凶','吉','凶','吉','凶'],
+      ['凶','吉','吉','凶','吉','凶','吉','凶','吉','吉','凶','吉'],
+      ['吉','凶','吉','吉','凶','吉','凶','吉','凶','吉','吉','凶'],
+      ['凶','吉','凶','吉','吉','凶','吉','吉','凶','吉','凶','吉'],
+      ['吉','吉','凶','吉','凶','吉','凶','吉','吉','凶','吉','凶'],
+      ['凶','吉','吉','凶','吉','吉','凶','吉','凶','吉','凶','吉'],
+      ['吉','凶','吉','吉','凶','吉','凶','吉','凶','吉','吉','凶'],
+      ['凶','吉','凶','吉','吉','凶','吉','凶','吉','吉','凶','吉'],
+      ['吉','吉','凶','吉','凶','吉','吉','凶','吉','凶','吉','凶'],
+      ['凶','吉','吉','凶','吉','凶','吉','凶','吉','吉','凶','吉'],
+      ['吉','凶','吉','吉','凶','吉','凶','吉','吉','凶','吉','凶'],
+      ['凶','吉','凶','吉','吉','凶','吉','吉','凶','吉','凶','吉'],
+      ['吉','吉','凶','吉','凶','吉','凶','吉','凶','吉','吉','凶'],
+      ['凶','吉','吉','凶','吉','吉','凶','吉','凶','吉','凶','吉'],
+      ['吉','凶','吉','凶','吉','凶','吉','吉','凶','吉','吉','凶'],
+      ['凶','吉','凶','吉','吉','凶','吉','凶','吉','吉','凶','吉'],
+      ['吉','吉','凶','吉','凶','吉','吉','凶','吉','凶','吉','凶'],
+      ['凶','吉','吉','凶','吉','凶','吉','凶','吉','吉','凶','吉'],
+      ['吉','凶','吉','吉','凶','吉','凶','吉','吉','凶','吉','凶'],
+      ['凶','吉','凶','吉','吉','凶','吉','吉','凶','吉','凶','吉']
     ];
 
-    // ==================== 鍚夌瀹滆秼 / 鍑剁瀹滃繉 ====================
-    const jiShen = ['澶╁痉','鏈堝痉','澶╂仼','姣嶄粨','鏃堕槼','鐢熸皵','鐩婂悗','闈掗緳','楦ｅ悹瀵?,'澶╅┈'];
-    const xiongSha = ['澶╃健','姝荤','鏈堢厼','鏈堣櫄','鍏','琛€鏀?,'澶╁悘','浜旇櫄','褰掑繉','琛€蹇?];
+    // ==================== 吉神宜趋 / 凶神宜忌 ====================
+    const jiShen = ['天德','月德','天恩','母仓','时阳','生气','益后','青龙','鸣吠对','天马'];
+    const xiongSha = ['天罡','死神','月煞','月虚','八风','血支','天吏','五虚','归忌','血忌'];
 
-    // ==================== 璐㈠枩绂忔柟浣?====================
-    const caiWei = ['涓滃寳','涓滃崡','姝ｅ崡','瑗垮崡','姝ｅ寳','瑗垮寳','姝ｄ笢','姝ｈタ'];
-    const xiWei = ['瑗垮寳','瑗垮崡','姝ｄ笢','涓滃崡','姝ｅ寳','姝ｅ崡','涓滃寳','姝ｈタ'];
-    const fuWei = ['涓滃崡','涓滃寳','姝ｅ寳','瑗垮寳','姝ｈタ','瑗垮崡','姝ｅ崡','姝ｄ笢'];
+    // ==================== 财喜福方位 ====================
+    const caiWei = ['东北','东南','正南','西南','正北','西北','正东','正西'];
+    const xiWei = ['西北','西南','正东','东南','正北','正南','东北','正西'];
+    const fuWei = ['东南','东北','正北','西北','正西','西南','正南','正东'];
 
-    // ==================== 娓叉煋鍑芥暟 ====================
+    // ==================== 渲染函数 ====================
     function render(lunar) {
       const year = lunar.year;
       const month = lunar.month;
@@ -1075,17 +1076,17 @@
       const week = d.getDay();
       const l = solarToLunar(year, month, day);
 
-      // 鏃ユ湡
+      // 日期
       document.getElementById('solarDate').textContent =
-        `${year}骞?{month}鏈?{day}鏃?鏄熸湡${weekName[week]}`;
+        `${year}年${month}月${day}日 星期${weekName[week]}`;
       document.getElementById('lunarDateBig').textContent = l.dayName;
       document.getElementById('lunarInfo').innerHTML = `
-        <span>馃搮 鍐滃巻${l.monthName}${l.dayName}</span>
-        <span>馃悏 ${l.ganZhi}骞?銆?{l.animal}骞淬€?/span>
-        <span>鏄熸湡${weekName[week]}</span>
+        <span>📅 农历${l.monthName}${l.dayName}</span>
+        <span>🐉 ${l.ganZhi}年 【${l.animal}年】</span>
+        <span>星期${weekName[week]}</span>
       `;
 
-      // 瀹滃繉
+      // 宜忌
       const dayIndex = (l.year + l.month + l.day) % 12;
       const yi = yiData[dayIndex];
       const ji = jiData[dayIndex];
@@ -1098,133 +1099,135 @@
         `<span class="yiji-tag">${t}</span>`
       ).join('');
 
-      // 淇℃伅鏍?      const ganZhiDay = Gan[(l.year * 12 + l.month + l.day) % 10] + Zhi[(l.year + l.month + l.day) % 12];
+      // 信息格
+      const ganZhiDay = Gan[(l.year * 12 + l.month + l.day) % 10] + Zhi[(l.year + l.month + l.day) % 12];
       const ganZhiMonth = Gan[(l.year * 12 + l.month - 1) % 10] + Zhi[(l.year * 12 + l.month - 1) % 12];
       const nayin = getNayin(ganZhiDay);
 
       document.getElementById('infoGrid').innerHTML = `
         <div class="info-cell">
-          <div class="info-cell-label">骞叉敮</div>
+          <div class="info-cell-label">干支</div>
           <div class="info-cell-value red">${ganZhiDay}</div>
         </div>
         <div class="info-cell">
-          <div class="info-cell-label">绾抽煶</div>
+          <div class="info-cell-label">纳音</div>
           <div class="info-cell-value gold">${nayin}</div>
         </div>
         <div class="info-cell">
-          <div class="info-cell-label">鏈堢浉</div>
+          <div class="info-cell-label">月相</div>
           <div class="info-cell-value">${getMoonPhase(l.day)}</div>
         </div>
         <div class="info-cell">
-          <div class="info-cell-label">鑺傛皵</div>
+          <div class="info-cell-label">节气</div>
           <div class="info-cell-value">${getJieQi(month, day)}</div>
         </div>
       `;
 
-      // 鍐茬厼
+      // 冲煞
       const chongZhi = Zhi[(l.day + 6) % 12];
-      const shaDir = ['涓?,'鍗?,'瑗?,'鍖?][(l.day % 4)];
+      const shaDir = ['东','南','西','北'][(l.day % 4)];
       document.getElementById('chongGrid').innerHTML = `
         <div class="chong-item">
-          <div class="label">鍐?/div>
-          <div class="value">鍐?{Animals[(l.day + 6) % 12]}</div>
+          <div class="label">冲</div>
+          <div class="value">冲${Animals[(l.day + 6) % 12]}</div>
         </div>
         <div class="chong-item">
-          <div class="label">鐓?/div>
-          <div class="value">鐓?{shaDir}</div>
+          <div class="label">煞</div>
+          <div class="value">煞${shaDir}</div>
         </div>
         <div class="chong-item">
-          <div class="label">鍊肩</div>
-          <div class="value">${['闈掗緳','鏄庡爞','澶╁垜','鏈遍泙','閲戝尞','澶╁痉','鐧借檸','鐜夊爞','澶╃墷','鐜勬','鍙稿懡','鍕鹃檲'][l.day % 12]}</div>
+          <div class="label">值神</div>
+          <div class="value">${['青龙','明堂','天刑','朱雀','金匮','天德','白虎','玉堂','天牢','玄武','司命','勾陈'][l.day % 12]}</div>
         </div>
       `;
 
-      // 鏃惰景鍚夊嚩
+      // 时辰吉凶
       const hourFortuneList = hourFortunes[(l.year + l.month + l.day) % 24];
       document.getElementById('hourList').innerHTML = hourNames.map((name, i) => {
         const fortune = hourFortuneList[i];
-        const cls = fortune === '鍚? ? 'good' : fortune === '鍑? ? 'bad' : 'neutral';
+        const cls = fortune === '吉' ? 'good' : fortune === '凶' ? 'bad' : 'neutral';
         return `
           <div class="hour-item">
-            <span class="hour-name">${name}鏃?/span>
+            <span class="hour-name">${name}时</span>
             <span class="hour-time">${hourRanges[i]}</span>
-            <span class="hour-fortune ${cls}">${fortune === '鍚? ? '馃煝 鍚? : '馃敶 鍑?}</span>
+            <span class="hour-fortune ${cls}">${fortune === '吉' ? '🟢 吉' : '🔴 凶'}</span>
           </div>
         `;
       }).join('');
 
-      // 璇︾粏淇℃伅
+      // 详细信息
       const caiIdx = (l.day + l.month) % 8;
       const xiIdx = (l.day * 2 + l.month) % 8;
       const fuIdx = (l.day + l.month * 3) % 8;
 
       document.getElementById('detailGrid').innerHTML = `
         <div class="detail-row">
-          <span class="detail-label">璐㈢鏂逛綅</span>
+          <span class="detail-label">财神方位</span>
           <span class="detail-value red">${caiWei[caiIdx]}</span>
         </div>
         <div class="detail-row">
-          <span class="detail-label">鍠滅鏂逛綅</span>
+          <span class="detail-label">喜神方位</span>
           <span class="detail-value gold">${xiWei[xiIdx]}</span>
         </div>
         <div class="detail-row">
-          <span class="detail-label">绂忕鏂逛綅</span>
+          <span class="detail-label">福神方位</span>
           <span class="detail-value">${fuWei[fuIdx]}</span>
         </div>
         <div class="detail-row">
-          <span class="detail-label">鍚夌瀹滆秼</span>
+          <span class="detail-label">吉神宜趋</span>
           <span class="detail-value">${jiShen.slice(0, 3 + l.day % 4).join(' ')}</span>
         </div>
         <div class="detail-row">
-          <span class="detail-label">鍑剁瀹滃繉</span>
+          <span class="detail-label">凶神宜忌</span>
           <span class="detail-value red">${xiongSha.slice(0, 2 + l.day % 3).join(' ')}</span>
         </div>
         <div class="detail-row">
-          <span class="detail-label">鑳庣鍗犳柟</span>
+          <span class="detail-label">胎神占方</span>
           <span class="detail-value">${getTaiShen(l)}</span>
         </div>
         <div class="detail-row">
-          <span class="detail-label">浜旇</span>
+          <span class="detail-label">五行</span>
           <span class="detail-value gold">${getWuXing(ganZhiDay)}</span>
         </div>
         <div class="detail-row">
-          <span class="detail-label">褰鐧惧繉</span>
+          <span class="detail-label">彭祖百忌</span>
           <span class="detail-value">${getPengZu(ganZhiDay)}</span>
         </div>
       `;
 
-      // 鏇存柊鏃ユ湡閫夋嫨鍣?      document.getElementById('dateInput').value =
+      // 更新日期选择器
+      document.getElementById('dateInput').value =
         `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
     }
 
-    // ==================== 杈呭姪鍑芥暟 ====================
+    // ==================== 辅助函数 ====================
     function getNayin(gz) {
       const nayinMap = {
-        '鐢插瓙':'娴蜂腑閲?,'涔欎笐':'娴蜂腑閲?,'涓欏瘏':'鐐変腑鐏?,'涓佸嵂':'鐐変腑鐏?,
-        '鎴婅景':'澶ф灄鏈?,'宸卞烦':'澶ф灄鏈?,'搴氬崍':'璺梺鍦?,'杈涙湭':'璺梺鍦?,
-        '澹敵':'鍓戦攱閲?,'鐧搁厜':'鍓戦攱閲?,'鐢叉垖':'灞卞ご鐏?,'涔欎亥':'灞卞ご鐏?,
-        '涓欏瓙':'娑т笅姘?,'涓佷笐':'娑т笅姘?,'鎴婂瘏':'鍩庡ご鍦?,'宸卞嵂':'鍩庡ご鍦?,
-        '搴氳景':'鐧借湣閲?,'杈涘烦':'鐧借湣閲?,'澹崍':'鏉ㄦ煶鏈?,'鐧告湭':'鏉ㄦ煶鏈?,
-        '鐢茬敵':'娉変腑姘?,'涔欓厜':'娉変腑姘?,'涓欐垖':'灞嬩笂鍦?,'涓佷亥':'灞嬩笂鍦?,
-        '鎴婂瓙':'闇归洺鐏?,'宸变笐':'闇归洺鐏?,'搴氬瘏':'鏉炬煆鏈?,'杈涘嵂':'鏉炬煆鏈?,
-        '澹景':'闀挎祦姘?,'鐧稿烦':'闀挎祦姘?,'鐢插崍':'鐮備腑閲?,'涔欐湭':'鐮備腑閲?,
-        '涓欑敵':'灞变笅鐏?,'涓侀厜':'灞变笅鐏?,'鎴婃垖':'骞冲湴鏈?,'宸变亥':'骞冲湴鏈?,
-        '搴氬瓙':'澹佷笂鍦?,'杈涗笐':'澹佷笂鍦?,'澹瘏':'閲戠當閲?,'鐧稿嵂':'閲戠當閲?,
-        '鐢茶景':'瑕嗙伅鐏?,'涔欏烦':'瑕嗙伅鐏?,'涓欏崍':'澶╂渤姘?,'涓佹湭':'澶╂渤姘?,
-        '鎴婄敵':'澶ч┛鍦?,'宸遍厜':'澶ч┛鍦?,'搴氭垖':'閽楅拸閲?,'杈涗亥':'閽楅拸閲?,
-        '澹瓙':'妗戞煒鏈?,'鐧镐笐':'妗戞煒鏈?,'鐢插瘏':'澶ф邯姘?,'涔欏嵂':'澶ф邯姘?,
-        '涓欒景':'鐮備腑鍦?,'涓佸烦':'鐮備腑鍦?,'鎴婂崍':'澶╀笂鐏?,'宸辨湭':'澶╀笂鐏?,
-        '搴氱敵':'鐭虫Υ鏈?,'杈涢厜':'鐭虫Υ鏈?,'澹垖':'澶ф捣姘?,'鐧镐亥':'澶ф捣姘?
+        '甲子':'海中金','乙丑':'海中金','丙寅':'炉中火','丁卯':'炉中火',
+        '戊辰':'大林木','己巳':'大林木','庚午':'路旁土','辛未':'路旁土',
+        '壬申':'剑锋金','癸酉':'剑锋金','甲戌':'山头火','乙亥':'山头火',
+        '丙子':'涧下水','丁丑':'涧下水','戊寅':'城头土','己卯':'城头土',
+        '庚辰':'白蜡金','辛巳':'白蜡金','壬午':'杨柳木','癸未':'杨柳木',
+        '甲申':'泉中水','乙酉':'泉中水','丙戌':'屋上土','丁亥':'屋上土',
+        '戊子':'霹雳火','己丑':'霹雳火','庚寅':'松柏木','辛卯':'松柏木',
+        '壬辰':'长流水','癸巳':'长流水','甲午':'砂中金','乙未':'砂中金',
+        '丙申':'山下火','丁酉':'山下火','戊戌':'平地木','己亥':'平地木',
+        '庚子':'壁上土','辛丑':'壁上土','壬寅':'金箔金','癸卯':'金箔金',
+        '甲辰':'覆灯火','乙巳':'覆灯火','丙午':'天河水','丁未':'天河水',
+        '戊申':'大驿土','己酉':'大驿土','庚戌':'钗钏金','辛亥':'钗钏金',
+        '壬子':'桑柘木','癸丑':'桑柘木','甲寅':'大溪水','乙卯':'大溪水',
+        '丙辰':'砂中土','丁巳':'砂中土','戊午':'天上火','己未':'天上火',
+        '庚申':'石榴木','辛酉':'石榴木','壬戌':'大海水','癸亥':'大海水'
       };
-      return nayinMap[gz] || '鏈煡';
+      return nayinMap[gz] || '未知';
     }
 
     function getMoonPhase(day) {
-      const phases = ['鏈旀湀','涓婂鸡','鏈涙湀','涓嬪鸡'];
-      if (day <= 7) return '馃寫 鏈旀湀';
-      if (day <= 14) return '馃寭 涓婂鸡';
-      if (day <= 22) return '馃寱 鏈涙湀';
-      return '馃寳 涓嬪鸡';
+      const phases = ['朔月','上弦','望月','下弦'];
+      if (day <= 7) return '🌑 朔月';
+      if (day <= 14) return '🌓 上弦';
+      if (day <= 22) return '🌕 望月';
+      return '🌗 下弦';
     }
 
     function getJieQi(month, day) {
@@ -1233,38 +1236,38 @@
       const jq2 = jieQiData[idx + 1];
       if (day === jq1[1]) return solarTerms[idx];
       if (day === jq2[1]) return solarTerms[idx + 1];
-      // 杩斿洖鏈€杩戠殑鑺傛皵
-      if (day < jq1[1]) return '璺? + solarTerms[idx] + (jq1[1] - day) + '澶?;
-      if (day < jq2[1]) return '璺? + solarTerms[idx + 1] + (jq2[1] - day) + '澶?;
+      // 返回最近的节气
+      if (day < jq1[1]) return '距' + solarTerms[idx] + (jq1[1] - day) + '天';
+      if (day < jq2[1]) return '距' + solarTerms[idx + 1] + (jq2[1] - day) + '天';
       return solarTerms[(idx + 2) % 24];
     }
 
     function getTaiShen(l) {
-      const tais = ['鎴垮簥纰撳姝ｅ崡','浠撳簱闂ㄥ姝ｅ崡','鍘ㄧ伓鍘曞瑗垮崡','浠撳簱闂ㄥ姝ｄ笢',
-                     '鍗犻棬搴婂涓滃崡','鍗犻棬纰撳涓滃崡','鍗犳埧搴婃埧鍐呭寳','鍗犲帹鐏跺帟澶栬タ鍗?,
-                     '浠撳簱鐐夊瑗垮崡','鎴垮簥闂ㄥ姝ｅ崡','纰撶（鏍栧涓滃寳','鍘ㄧ伓搴婂涓滃寳'];
+      const tais = ['房床碓外正南','仓库门外正南','厨灶厕外西南','仓库门外正东',
+                     '占门床外东南','占门碓外东南','占房床房内北','占厨灶厕外西南',
+                     '仓库炉外西南','房床门外正南','碓磨栖外东北','厨灶床外东北'];
       return tais[(l.month + l.day) % 12];
     }
 
     function getWuXing(gz) {
-      const wuxing = {'鐢?:'鏈?,'涔?:'鏈?,'涓?:'鐏?,'涓?:'鐏?,'鎴?:'鍦?,'宸?:'鍦?,'搴?:'閲?,'杈?:'閲?,'澹?:'姘?,'鐧?:'姘?};
+      const wuxing = {'甲':'木','乙':'木','丙':'火','丁':'火','戊':'土','己':'土','庚':'金','辛':'金','壬':'水','癸':'水'};
       return (wuxing[gz[0]] || '') + (wuxing[gz[1]] || '');
     }
 
     function getPengZu(gz) {
       const pengZuGan = {
-        '鐢?:'鐢蹭笉寮€浠?,'涔?:'涔欎笉鏍芥','涓?:'涓欎笉淇伓','涓?:'涓佷笉鍓冨ご','鎴?:'鎴婁笉鍙楃敯',
-        '宸?:'宸变笉鐮村埜','搴?:'搴氫笉缁忕粶','杈?:'杈涗笉鍚堥叡','澹?:'澹笉娉辨按','鐧?:'鐧镐笉璇嶈'
+        '甲':'甲不开仓','乙':'乙不栽植','丙':'丙不修灶','丁':'丁不剃头','戊':'戊不受田',
+        '己':'己不破券','庚':'庚不经络','辛':'辛不合酱','壬':'壬不泱水','癸':'癸不词讼'
       };
       const pengZuZhi = {
-        '瀛?:'瀛愪笉闂崪','涓?:'涓戜笉鍐犲甫','瀵?:'瀵呬笉绁','鍗?:'鍗笉绌夸簳','杈?:'杈颁笉鍝常',
-        '宸?:'宸充笉杩滆','鍗?:'鍗堜笉鑻洊','鏈?:'涓嶆湇鑽?,'鐢?:'鐢充笉瀹夊簥','閰?:'閰変笉瀹村',
-        '鎴?:'鎴屼笉鍚冪姮','浜?:'浜ヤ笉瀚佸ǘ'
+        '子':'子不问卜','丑':'丑不冠带','寅':'寅不祭祀','卯':'卯不穿井','辰':'辰不哭泣',
+        '巳':'巳不远行','午':'午不苫盖','未':'不服药','申':'申不安床','酉':'酉不宴客',
+        '戌':'戌不吃犬','亥':'亥不嫁娶'
       };
       return (pengZuGan[gz[0]] || '') + ' ' + (pengZuZhi[gz[1]] || '');
     }
 
-    // ==================== 鏃ユ湡瀵艰埅 ====================
+    // ==================== 日期导航 ====================
     let currentDate = { year: new Date().getFullYear(), month: new Date().getMonth() + 1, day: new Date().getDate() };
 
     function goToDate() {
@@ -1281,26 +1284,26 @@
       render(currentDate);
     }
 
-    // ==================== 鐢熻倴杩愬娍 ====================
-    const zodiacEmojis = ['馃惌','馃惍','馃惎','馃惏','馃惒','馃悕','馃惔','馃悜','馃惖','馃悢','馃惗','馃惙'];
-    const zodiacNames = ['榧?,'鐗?,'铏?,'鍏?,'榫?,'铔?,'椹?,'缇?,'鐚?,'楦?,'鐙?,'鐚?];
+    // ==================== 生肖运势 ====================
+    const zodiacEmojis = ['🐭','🐮','🐯','🐰','🐲','🐍','🐴','🐑','🐵','🐔','🐶','🐷'];
+    const zodiacNames = ['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
     const fortuneDescs = [
-      '璐㈣繍浜ㄩ€氾紝璐典汉鐩稿姪', '绋充腑姹傝繘锛屽疁瀹堜笉瀹滄敾', '鏈洪亣鏉ヤ复锛屽ぇ鑳嗚鍔?,
-      '妗冭姳鏃虹洓锛屾劅鎯呴『鍒?, '浜嬩笟涓婂崌锛屾妸鎻℃満浼?, '娉ㄦ剰鍋ュ悍锛屽姵閫哥粨鍚?,
-      '鍋忚储杩愪匠锛屾剰澶栨敹鑾?, '浜洪檯鍏崇郴鍜岃皭', '鎬濈淮娲昏穬锛屽垱鎰忎笉鏂?,
-      '宸ヤ綔椤哄埄锛屾湁鍗囪亴鏈轰細', '瀹跺涵鍜岀潶锛屽垢绂忓畨搴?, '璐典汉杩愭椇锛岄€㈠嚩鍖栧悏'
+      '财运亨通，贵人相助', '稳中求进，宜守不宜攻', '机遇来临，大胆行动',
+      '桃花旺盛，感情顺利', '事业上升，把握机会', '注意健康，劳逸结合',
+      '偏财运佳，意外收获', '人际关系和谐', '思维活跃，创意不断',
+      '工作顺利，有升职机会', '家庭和睦，幸福安康', '贵人运旺，逢凶化吉'
     ];
 
     function renderZodiac(todayLunar) {
       const todayAnimal = todayLunar.animal;
       document.getElementById('zodiacGrid').innerHTML = zodiacNames.map((name, i) => {
         const isToday = name === todayAnimal;
-        const stars = '鈽?.repeat(2 + (todayLunar.day + i) % 4) + '鈽?.repeat(3 - (todayLunar.day + i) % 4);
+        const stars = '★'.repeat(2 + (todayLunar.day + i) % 4) + '☆'.repeat(3 - (todayLunar.day + i) % 4);
         const fortune = fortuneDescs[(todayLunar.day + i) % 12];
         return `
           <div class="zodiac-card ${isToday ? 'today' : ''}">
             <div class="zodiac-emoji">${zodiacEmojis[i]}</div>
-            <div class="zodiac-name">${name}骞?/div>
+            <div class="zodiac-name">${name}年</div>
             <div class="zodiac-stars">${stars}</div>
             <div class="zodiac-fortune">${fortune}</div>
           </div>
@@ -1308,13 +1311,13 @@
       }).join('');
     }
 
-    // ==================== 涓囧勾鍘?====================
+    // ==================== 万年历 ====================
     let calYear = new Date().getFullYear();
     let calMonth = new Date().getMonth() + 1;
 
     function renderCalendar() {
       const title = document.getElementById('calendarTitle');
-      title.textContent = `${calYear}骞?{calMonth}鏈坄;
+      title.textContent = `${calYear}年${calMonth}月`;
 
       const firstDay = new Date(calYear, calMonth - 1, 1).getDay();
       const daysInMonth = new Date(calYear, calMonth, 0).getDate();
@@ -1325,14 +1328,14 @@
 
       let html = '';
 
-      // 涓婃湀琛ヤ綅
+      // 上月补位
       for (let i = firstDay - 1; i >= 0; i--) {
         const d = daysInPrevMonth - i;
         const l = solarToLunar(calYear, calMonth - 1 || 12, d);
         html += `<div class="cal-day other-month"><div class="cal-solar">${d}</div><div class="cal-lunar">${l.dayName}</div></div>`;
       }
 
-      // 鏈湀
+      // 本月
       for (let d = 1; d <= daysInMonth; d++) {
         const l = solarToLunar(calYear, calMonth, d);
         const isToday = isThisMonth && d === todayDate;
@@ -1342,7 +1345,7 @@
         html += `<div class="cal-day ${isToday ? 'today' : ''}" onclick="jumpToDate(${calYear},${calMonth},${d})"><div class="cal-solar">${d}</div><div class="${lunarClass}">${lunarText}</div></div>`;
       }
 
-      // 涓嬫湀琛ヤ綅
+      // 下月补位
       const totalCells = firstDay + daysInMonth;
       const remaining = totalCells % 7 === 0 ? 0 : 7 - (totalCells % 7);
       for (let d = 1; d <= remaining; d++) {
@@ -1351,7 +1354,7 @@
       }
 
       const calGrid = document.getElementById('calendarDays');
-      // 淇濈暀琛ㄥご
+      // 保留表头
       const headers = calGrid.querySelectorAll('.cal-header');
       calGrid.innerHTML = '';
       headers.forEach(h => calGrid.appendChild(h));
@@ -1378,42 +1381,42 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ==================== 浼犵粺鑺傛棩 ====================
+    // ==================== 传统节日 ====================
     function renderFestivals() {
       const festivals = [
-        { name: '鏄ヨ妭', date: '姝ｆ湀鍒濅竴', desc: '鍐滃巻鏂板勾锛屼竾璞℃洿鏂? },
-        { name: '鍏冨鑺?, date: '姝ｆ湀鍗佷簲', desc: '璧忚姳鐏紝鍚冩堡鍦? },
-        { name: '榫欐姮澶?, date: '浜屾湀鍒濅簩', desc: '鏄ヨ€曞紑濮嬶紝鐞嗗彂鍚夋棩' },
-        { name: '娓呮槑鑺?, date: '涓夋湀鍒濆洓', desc: '绁鎵锛岃笍闈掗儕娓? },
-        { name: '绔崍鑺?, date: '浜旀湀鍒濅簲', desc: '绾康灞堝師锛岃禌榫欒垷鍚冪步瀛? },
-        { name: '涓冨', date: '涓冩湀鍒濅竷', desc: '鐗涢儙缁囧コ锛屼腑鍥芥儏浜鸿妭' },
-        { name: '涓厓鑺?, date: '涓冩湀鍗佷簲', desc: '绁鍏堜汉锛岀紖鎬€鏁呬翰' },
-        { name: '涓鑺?, date: '鍏湀鍗佷簲', desc: '鍥㈠渾璧忔湀锛屽悆鏈堥ゼ' },
-        { name: '閲嶉槼鑺?, date: '涔濇湀鍒濅節', desc: '鐧婚珮鏈涜繙锛屾暚鑰佺埍鑰? },
-        { name: '涓嬪厓鑺?, date: '鍗佹湀鍗佷簲', desc: '绁绁栧厛锛岀绂忔秷鐏? },
-        { name: '鍐嚦', date: '鍗佷竴鏈?, desc: '鍖楀悆楗哄瓙鍗楀悆姹ゅ渾' },
-        { name: '闄ゅ', date: '鑵婃湀涓夊崄', desc: '杈炴棫杩庢柊锛岄槚瀹跺洟鍦? }
+        { name: '春节', date: '正月初一', desc: '农历新年，万象更新' },
+        { name: '元宵节', date: '正月十五', desc: '赏花灯，吃汤圆' },
+        { name: '龙抬头', date: '二月初二', desc: '春耕开始，理发吉日' },
+        { name: '清明节', date: '三月初四', desc: '祭祖扫墓，踏青郊游' },
+        { name: '端午节', date: '五月初五', desc: '纪念屈原，赛龙舟吃粽子' },
+        { name: '七夕', date: '七月初七', desc: '牛郎织女，中国情人节' },
+        { name: '中元节', date: '七月十五', desc: '祭祀先人，缅怀故亲' },
+        { name: '中秋节', date: '八月十五', desc: '团圆赏月，吃月饼' },
+        { name: '重阳节', date: '九月初九', desc: '登高望远，敬老爱老' },
+        { name: '下元节', date: '十月十五', desc: '祭祀祖先，祈福消灾' },
+        { name: '冬至', date: '十一月', desc: '北吃饺子南吃汤圆' },
+        { name: '除夕', date: '腊月三十', desc: '辞旧迎新，阖家团圆' }
       ];
       document.getElementById('festivalGrid').innerHTML = festivals.map(f => `
         <div class="festival-item">
-          <div class="f-name">馃彯 ${f.name}</div>
+          <div class="f-name">🏮 ${f.name}</div>
           <div class="f-date">${f.date}</div>
           <div class="f-desc">${f.desc}</div>
         </div>
       `).join('');
     }
 
-    // ==================== 濂芥棩瀛愭煡璇?====================
+    // ==================== 好日子查询 ====================
     let goodDayYear = new Date().getFullYear();
     let goodDayMonth = new Date().getMonth() + 1;
     let goodDayFilter = 'all';
 
     const goodDayTypes = {
-      wedding: { name: '瀚佸ǘ', icon: '馃拲', yi: ['瀚佸ǘ','绾抽噰','璁㈢洘','绁','绁堢','姹傚棧','寮€鍏?,'鍑鸿'] },
-      move: { name: '鎼縼', icon: '馃彔', yi: ['鍏ュ畢','绉诲緳','瀹夊簥','瀹夐棬','鍑虹伀','鎷嗗嵏','淇€?] },
-      open: { name: '寮€涓?, icon: '馃彧', yi: ['寮€甯?,'浜ゆ槗','绔嬪埜','鎸傚尵','绾宠储','寮€鍏?] },
-      build: { name: '鍔ㄥ湡', icon: '馃敤', yi: ['淇€?,'鍔ㄥ湡','璧峰熀','瀹夐棬','绔栨煴','涓婃'] },
-      bury: { name: '瀹夎懍', icon: '鈿帮笍', yi: ['瀹夎懍','鐮村湡','鍚捇','鍏ユ畵','绉绘煩'] }
+      wedding: { name: '嫁娶', icon: '💍', yi: ['嫁娶','纳采','订盟','祭祀','祈福','求嗣','开光','出行'] },
+      move: { name: '搬迁', icon: '🏠', yi: ['入宅','移徙','安床','安门','出火','拆卸','修造'] },
+      open: { name: '开业', icon: '🏪', yi: ['开市','交易','立券','挂匾','纳财','开光'] },
+      build: { name: '动土', icon: '🔨', yi: ['修造','动土','起基','安门','竖柱','上梁'] },
+      bury: { name: '安葬', icon: '⚰️', yi: ['安葬','破土','启钻','入殓','移柩'] }
     };
 
     function isGoodDay(lunar, type) {
@@ -1428,15 +1431,15 @@
 
     function getDayStars(lunar) {
       const hash = (lunar.year + lunar.month * 7 + lunar.day * 13) % 5;
-      return '鈽?.repeat(3 + hash % 3) + '鈽?.repeat(2 - hash % 3);
+      return '★'.repeat(3 + hash % 3) + '☆'.repeat(2 - hash % 3);
     }
 
     function renderGoodDays() {
       const title = document.getElementById('goodDayTitle');
-      title.textContent = `${goodDayYear}骞?{goodDayMonth}鏈坄;
+      title.textContent = `${goodDayYear}年${goodDayMonth}月`;
 
       const daysInMonth = new Date(goodDayYear, goodDayMonth, 0).getDate();
-      const weekNames = ['鏃?,'涓€','浜?,'涓?,'鍥?,'浜?,'鍏?];
+      const weekNames = ['日','一','二','三','四','五','六'];
       let results = [];
 
       for (let d = 1; d <= daysInMonth; d++) {
@@ -1457,7 +1460,7 @@
 
       const list = document.getElementById('goodDayList');
       if (results.length === 0) {
-        list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-2);">鏈湀鏆傛棤鍖归厤鐨勫ソ鏃ュ瓙锛岃瘯璇曟崲涓被鍨嬫垨鏈堜唤</div>';
+        list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-2);">本月暂无匹配的好日子，试试换个类型或月份</div>';
         return;
       }
 
@@ -1466,10 +1469,10 @@
           <div class="good-day-date">
             <div class="gd-solar">${r.day}</div>
             <div class="gd-lunar">${r.lunar.monthName}${r.lunar.dayName}</div>
-            <div class="gd-week">鍛?{r.week}</div>
+            <div class="gd-week">周${r.week}</div>
           </div>
           <div class="good-day-info">
-            <div class="gd-yi">瀹滐細${r.types.map(t => goodDayTypes[t].name).join('銆?)}</div>
+            <div class="gd-yi">宜：${r.types.map(t => goodDayTypes[t].name).join('、')}</div>
             <div class="gd-stars">${getDayStars(r.lunar)}</div>
           </div>
           <div class="good-day-tags">
@@ -1493,14 +1496,14 @@
       renderGoodDays();
     }
 
-    // ==================== 鍚堝鎷╂棩 ====================
+    // ==================== 合婚择日 ====================
     function calcMarriageDates() {
       const groomDate = document.getElementById('groomDate').value;
       const brideDate = document.getElementById('brideDate').value;
       const year = parseInt(document.getElementById('marriageYear').value);
 
       if (!groomDate || !brideDate) {
-        alert('璇峰～鍐欐柊閮庡拰鏂板鐨勫嚭鐢熸棩鏈?);
+        alert('请填写新郎和新娘的出生日期');
         return;
       }
 
@@ -1509,59 +1512,65 @@
       const groomLunar = solarToLunar(groom.getFullYear(), groom.getMonth() + 1, groom.getDate());
       const brideLunar = solarToLunar(bride.getFullYear(), bride.getMonth() + 1, bride.getDate());
 
-      // 灞炵浉鍚堝啿
+      // 属相合冲
       const groomZhi = (groomLunar.year - 4) % 12;
       const brideZhi = (brideLunar.year - 4) % 12;
 
-      // 鍏悎: 瀛愪笐瀵呬亥鍗垖杈伴厜宸崇敵鍗堟湭
+      // 六合: 子丑寅亥卯戌辰酉巳申午未
       const liuHe = [1, 0, 11, 2, 9, 4, 7, 6, 5, 8, 3, 10];
       const isHe = liuHe[groomZhi] === brideZhi;
 
-      // 涓夊悎: 鐢冲瓙杈板瘏鍗堟垖浜ュ嵂鏈烦閰変笐
+      // 三合: 申子辰寅午戌亥卯未巳酉丑
       const sanHeGroups = [[0,4,8],[1,5,9],[2,6,10],[3,7,11]];
       let isSanHe = false;
       sanHeGroups.forEach(g => {
         if (g.includes(groomZhi) && g.includes(brideZhi)) isSanHe = true;
       });
 
-      // 鍏啿: 瀛愬崍涓戞湭瀵呯敵鍗厜杈版垖宸充亥
+      // 六冲: 子午丑未寅申卯酉辰戌巳亥
       const liuChong = [6, 7, 8, 9, 10, 11, 0, 1, 2, 3, 4, 5];
       const isChong = liuChong[groomZhi] === brideZhi;
 
-      // 閬嶅巻鍏ㄥ勾姣忔湀锛屾壘濂芥棩瀛?      let candidates = [];
+      // 遍历全年每月，找好日子
+      let candidates = [];
       for (let m = 1; m <= 12; m++) {
         const daysInMonth = new Date(year, m, 0).getDate();
         for (let d = 1; d <= daysInMonth; d++) {
           const l = solarToLunar(year, m, d);
           const dayZhi = (l.year + l.month + l.day) % 12;
 
-          // 鎺掗櫎涓庢柊閮?鏂板灞炵浉鍐茬殑鏃ュ瓙
+          // 排除与新郎/新娘属相冲的日子
           if (liuChong[dayZhi] === groomZhi || liuChong[dayZhi] === brideZhi) continue;
 
-          // 蹇呴』鏄珌濞跺悏鏃?          const yiIdx = (l.year + l.month + l.day) % 12;
-          if (!yiData[yiIdx].includes('瀚佸ǘ')) continue;
+          // 必须是嫁娶吉日
+          const yiIdx = (l.year + l.month + l.day) % 12;
+          if (!yiData[yiIdx].includes('嫁娶')) continue;
 
-          // 鎺掗櫎鍐滃巻涓冩湀锛堥鏈堬級
+          // 排除农历七月（鬼月）
           if (l.month === 7) continue;
 
-          // 璁＄畻璇勫垎
+          // 计算评分
           let score = 60;
 
-          // 鍏悎鍔?20 鍒?          if (isHe) score += 20;
+          // 六合加 20 分
+          if (isHe) score += 20;
           if (isSanHe) score += 15;
-          // 鍏啿鍑?30 鍒?          if (isChong) score -= 30;
+          // 六冲减 30 分
+          if (isChong) score -= 30;
 
-          // 澶╁痉/鏈堝痉鏃ュ姞鍒?          if (l.day % 6 === 0) score += 10;
-          // 鍙屾棩鍔犲垎锛堝疁鎴愬弻锛?          if (d % 2 === 0) score += 5;
-          // 鍛ㄦ湯鍔犲垎
+          // 天德/月德日加分
+          if (l.day % 6 === 0) score += 10;
+          // 双日加分（宜成双）
+          if (d % 2 === 0) score += 5;
+          // 周末加分
           const date = new Date(year, m - 1, d);
           if (date.getDay() === 0 || date.getDay() === 6) score += 5;
 
-          // 鍐滃巻鍒濅竴銆佸崄浜斾笉瀚佸ǘ
+          // 农历初一、十五不嫁娶
           if (l.day === 1 || l.day === 15) score -= 20;
 
           if (score >= 70) {
-            const weekNames = ['鏃?,'涓€','浜?,'涓?,'鍥?,'浜?,'鍏?];
+            const weekNames = ['日','一','二','三','四','五','六'];
             candidates.push({
               year, month: m, day: d,
               lunar: l,
@@ -1573,32 +1582,33 @@
         }
       }
 
-      // 鎸夊垎鏁版帓搴忥紝鍙栧墠 10
+      // 按分数排序，取前 10
       candidates.sort((a, b) => b.score - a.score);
       candidates = candidates.slice(0, 10);
 
-      // 鎸夋棩鏈熸帓搴?      candidates.sort((a, b) => a.month * 100 + a.day - (b.month * 100 + b.day));
+      // 按日期排序
+      candidates.sort((a, b) => a.month * 100 + a.day - (b.month * 100 + b.day));
 
       renderMarriageResults(candidates, groomLunar, brideLunar, isHe, isSanHe, isChong);
     }
 
     function buildReason(lunar, isHe, isSanHe, isChong, weekDay) {
       let reasons = [];
-      if (isHe) reasons.push('鏂颁汉灞炵浉鍏悎锛屽ぇ鍚?);
-      if (isSanHe) reasons.push('鏂颁汉灞炵浉涓夊悎锛屽悏');
-      if (lunar.day % 6 === 0) reasons.push('澶╁痉/鏈堝痉鍚夋棩');
-      if (lunar.day % 2 === 0) reasons.push('鍙屾棩锛屽疁鎴愬弻鎴愬');
-      if (weekDay === 0 || weekDay === 6) reasons.push('鍛ㄦ湯锛屽瀹㈡柟渚?);
-      reasons.push(`${lunar.monthName}${lunar.dayName}锛岄粍閬撳悏鏃);
-      return reasons.join('锛?);
+      if (isHe) reasons.push('新人属相六合，大吉');
+      if (isSanHe) reasons.push('新人属相三合，吉');
+      if (lunar.day % 6 === 0) reasons.push('天德/月德吉日');
+      if (lunar.day % 2 === 0) reasons.push('双日，宜成双成对');
+      if (weekDay === 0 || weekDay === 6) reasons.push('周末，宾客方便');
+      reasons.push(`${lunar.monthName}${lunar.dayName}，黄道吉日`);
+      return reasons.join('；');
     }
 
     function renderMarriageResults(candidates, groomLunar, brideLunar, isHe, isSanHe, isChong) {
       const result = document.getElementById('marriageResult');
 
-      // 灞炵浉閰嶅缁撴灉
-      const zodiacEmojis = ['馃惌','馃惍','馃惎','馃惏','馃惒','馃悕','馃惔','馃悜','馃惖','馃悢','馃惗','馃惙'];
-      const zodiacNames = ['榧?,'鐗?,'铏?,'鍏?,'榫?,'铔?,'椹?,'缇?,'鐚?,'楦?,'鐙?,'鐚?];
+      // 属相配对结果
+      const zodiacEmojis = ['🐭','🐮','🐯','🐰','🐲','🐍','🐴','🐑','🐵','🐔','🐶','🐷'];
+      const zodiacNames = ['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
       let matchHtml = `
         <div style="padding:16px;margin-bottom:20px;background:rgba(212,168,67,0.05);border-radius:10px;border:1px solid rgba(212,168,67,0.1);">
           <div style="text-align:center;margin-bottom:12px;">
@@ -1607,17 +1617,17 @@
             <span style="font-size:24px">${zodiacEmojis[brideLunar.year % 12]}</span>
           </div>
           <div style="text-align:center;font-size:14px;color:var(--text-2);">
-            ${zodiacNames[groomLunar.year % 12]} & ${zodiacNames[brideLunar.year % 12]} 路
-            ${isHe ? '<span style="color:var(--red);font-weight:700;">鍏悎 澶у悏 鉁?/span>' :
-              isSanHe ? '<span style="color:var(--gold-dark);font-weight:700;">涓夊悎 鍚?馃専</span>' :
-              isChong ? '<span style="color:var(--text-2);">鍏啿锛屾嫨鏃ラ渶璋ㄦ厧 鈿狅笍</span>' :
-              '<span style="color:var(--text-2);">鏃犲啿鏃犲悎锛屽钩椤?/span>'}
+            ${zodiacNames[groomLunar.year % 12]} & ${zodiacNames[brideLunar.year % 12]} ·
+            ${isHe ? '<span style="color:var(--red);font-weight:700;">六合 大吉 ✨</span>' :
+              isSanHe ? '<span style="color:var(--gold-dark);font-weight:700;">三合 吉 🌟</span>' :
+              isChong ? '<span style="color:var(--text-2);">六冲，择日需谨慎 ⚠️</span>' :
+              '<span style="color:var(--text-2);">无冲无合，平顺</span>'}
           </div>
         </div>
       `;
 
       if (candidates.length === 0) {
-        result.innerHTML = matchHtml + '<div style="text-align:center;padding:40px;color:var(--text-2);">璇ュ勾鏆傛棤鍖归厤鐨勫ソ鏃ュ瓙锛岃瘯璇曟崲涓€骞?/div>';
+        result.innerHTML = matchHtml + '<div style="text-align:center;padding:40px;color:var(--text-2);">该年暂无匹配的好日子，试试换一年</div>';
         return;
       }
 
@@ -1625,27 +1635,27 @@
 
       result.innerHTML = matchHtml + `
         <div style="font-size:14px;color:var(--text-2);margin-bottom:16px;">
-          馃幆 涓烘偍绮鹃€変簡 <strong style="color:var(--red)">${candidates.length}</strong> 涓€傚悎缁撳鐨勫ソ鏃ュ瓙锛?{year}骞达級
+          🎯 为您精选了 <strong style="color:var(--red)">${candidates.length}</strong> 个适合结婚的好日子（${year}年）
         </div>
       ` + candidates.map(c => `
         <div class="marriage-result-card ${c.score === maxScore ? 'best' : ''}">
           <div class="mr-date">
             <div class="mr-solar">${c.month}.${c.day}</div>
             <div class="mr-lunar">${c.lunar.monthName}${c.lunar.dayName}</div>
-            <div class="mr-week">鍛?{c.week}</div>
+            <div class="mr-week">周${c.week}</div>
           </div>
           <div class="mr-info">
-            <div class="mr-score">${'鈽?.repeat(Math.round(c.score/20))}${'鈽?.repeat(5-Math.round(c.score/20))} ${c.score}鍒?/div>
+            <div class="mr-score">${'★'.repeat(Math.round(c.score/20))}${'☆'.repeat(5-Math.round(c.score/20))} ${c.score}分</div>
             <div class="mr-reason">${c.reason}</div>
           </div>
           <div class="mr-badge ${c.score === maxScore ? 'best' : 'good'}">
-            ${c.score === maxScore ? '鉁?鏈€浣虫帹鑽? : '馃憤 涓婁匠涔嬮€?}
+            ${c.score === maxScore ? '✨ 最佳推荐' : '👍 上佳之选'}
           </div>
         </div>
       `).join('');
     }
 
-    // ==================== 鍒濆鍖?====================
+    // ==================== 初始化 ====================
     render(currentDate);
     renderZodiac(solarToLunar(currentDate.year, currentDate.month, currentDate.day));
     renderCalendar();
